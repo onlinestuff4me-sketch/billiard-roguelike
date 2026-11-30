@@ -16,12 +16,13 @@
  * The crisp looks keep every part of the ball out of the bloom (LAYER.crisp:
  * drawn in the same pass, so depth and draw order do not change, but not in
  * the image the bloom is taken from) and give it its own light instead: a
- * bright rim INSIDE the edge, a soft glow inside that, and for crisp-lit a thin
- * line on the felt outside it. Nothing here touches motion or the preview.
+ * bright rim INSIDE the edge, a soft glow inside that, and (crisp-lit and the
+ * glow levels) a glow on the felt outside it that other balls and the cushions
+ * cover. Nothing here touches motion or the preview.
  */
 
 import * as THREE from 'three';
-import { BALL_LOOK, LAYER } from '../config.js';
+import { BALL_LOOK, LAYER, PALETTE } from '../config.js';
 
 const WHITE = new THREE.Color(0xffffff);
 
@@ -55,78 +56,93 @@ function flat(mesh, y) {
  * @param {THREE.Mesh} body     the sphere; its material's color drives the rim
  * @param {number} radius
  * @param {number} centerY      height of the sphere's center
- * @param {{ lift?: number, glow?: boolean }} [opts]
+ * @param {{ lift?: number, glow?: boolean, rest?: number }} [opts]  `rest`: the
+ *   body's emissive intensity at rest; above it, the ball is hot and flares
  * @returns {{ parts: THREE.Mesh[], dispose(): void }}
  */
 export function dressCrisp(group, body, radius, centerY, opts = {}) {
-  const lit = BALL_LOOK.look === 'crisp-lit';
+  const level = BALL_LOOK.levels[BALL_LOOK.look] || BALL_LOOK.levels.crisp;
   const lift = opts.lift ?? BALL_LOOK.rimLift;
+  const rest = opts.rest ?? 0.5;
   const parts = [];
   const mats = [];
   const geos = [];
+  const add = (geo, mat, y, order = 0) => {
+    const mesh = flat(new THREE.Mesh(geo, mat), y);
+    mesh.renderOrder = order;
+    parts.push(mesh);
+    mats.push(mat);
+    geos.push(geo);
+    return mesh;
+  };
+  const glowMat = (opacity) =>
+    new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      vertexColors: true,
+      transparent: true,
+      opacity,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
 
   body.layers.set(LAYER.crisp);
 
   // THE RIM, opaque and exactly the ball's radius: the edge is a line in the
-  // ball's own color, lifted toward white, and it stops where the ball stops.
-  // It sits above the sphere's surface everywhere it covers (at 0.84 r the
-  // sphere is 0.54 r above its center), so the lit body shows through only
-  // inside it.
+  // ball's own color, and it stops where the ball stops. It sits above the
+  // sphere's surface everywhere it covers (at 0.84 r the sphere is 0.54 r above
+  // its center), so the lit body shows through only inside it.
   const rimMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-  const rimGeo = new THREE.RingGeometry(radius * BALL_LOOK.rimInner, radius, 64, 1);
-  const rim = flat(new THREE.Mesh(rimGeo, rimMat), centerY + radius * 0.95);
-  mats.push(rimMat);
-  geos.push(rimGeo);
-  parts.push(rim);
+  const rim = add(new THREE.RingGeometry(radius * BALL_LOOK.rimInner, radius, 64, 1), rimMat, centerY + radius * 0.95);
 
   // The glow stays inside: a fade from the middle of the ball out to the rim.
   let innerMat = null;
   if (opts.glow !== false) {
-    innerMat = new THREE.MeshBasicMaterial({
-      color: 0xffffff,
-      vertexColors: true,
-      transparent: true,
-      opacity: BALL_LOOK.innerGlowOpacity,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    });
-    const g = fadeRing(radius * BALL_LOOK.innerGlowFrom, radius * BALL_LOOK.rimInner, (t) => t * t);
-    parts.push(flat(new THREE.Mesh(g, innerMat), centerY + radius * 0.93));
-    mats.push(innerMat);
-    geos.push(g);
+    innerMat = glowMat(BALL_LOOK.innerGlowOpacity);
+    add(fadeRing(radius * BALL_LOOK.innerGlowFrom, radius * BALL_LOOK.rimInner, (t) => t * t), innerMat, centerY + radius * 0.93);
   }
 
-  // crisp-lit: a thin line on the FELT outside the edge, fading out over a few
-  // pixels. It is drawn at floor height with the depth test on, so a
-  // neighbor's body (or a rail) covers it: it can light the felt between two
-  // balls but never the other ball.
+  // THE GLOW OUTSIDE, ON THE FELT. Floor height with the depth test on, so a
+  // neighbor's body and the cushions cover it: it can light the felt between
+  // two balls but never the other ball, and never the rail.
   let outerMat = null;
-  if (lit) {
-    outerMat = new THREE.MeshBasicMaterial({
-      color: 0xffffff,
-      vertexColors: true,
-      transparent: true,
-      opacity: BALL_LOOK.outerGlowOpacity,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    });
-    const g = fadeRing(radius, radius * (1 + BALL_LOOK.outerGlow), (t) => (1 - t) ** 2.2, 6);
-    const outer = flat(new THREE.Mesh(g, outerMat), 0.02);
-    outer.renderOrder = -1;
-    parts.push(outer);
-    mats.push(outerMat);
-    geos.push(g);
+  if (level.outer > 0) {
+    outerMat = glowMat(level.outerOpacity);
+    add(fadeRing(radius, radius * (1 + level.outer), (t) => (1 - t) ** 2.2, 8), outerMat, 0.02, -2);
+  }
+  // A hot ball's flare: a second, wider glow whose strength follows the body's
+  // own light (a struck ball, a flash, the cue ball rolling fast), so it comes
+  // from its cause and dies with it.
+  let flareMat = null;
+  if (level.flare > 0) {
+    flareMat = glowMat(0);
+    add(fadeRing(radius, radius * (1 + level.flareReach), (t) => (1 - t) ** 2.6, 8), flareMat, 0.021, -2);
+  }
+  // THE KEYLINE: a dark hairline just outside the rim, over the glow. However
+  // bright the glow, the ball ends at a line.
+  if (level.keyline > 0) {
+    const keyMat = new THREE.MeshBasicMaterial({ color: PALETTE.obsidian, transparent: true, opacity: 0.85, depthWrite: false });
+    add(new THREE.RingGeometry(radius, radius * (1 + level.keyline), 64, 1), keyMat, 0.024, -1);
   }
 
   for (const p of parts) group.add(p);
 
-  // Follow the body's color as it changes (a number's hue, a knocked ball
-  // going white-hot, a flash): read it just before the rim draws.
+  // Follow the body's color and light as they change (a number's hue, a
+  // knocked ball going white-hot, a flash): read just before the rim draws.
+  // The rim is opaque, so it draws before every glow that reads from it.
   const bodyMat = body.material;
   rim.onBeforeRender = () => {
     rimMat.color.copy(bodyMat.color).lerp(WHITE, lift);
     if (innerMat) innerMat.color.copy(rimMat.color);
-    if (outerMat) outerMat.color.copy(bodyMat.color);
+    const heat = Math.min(1, Math.max(0, (bodyMat.emissiveIntensity - rest) / 1.6));
+    if (outerMat) {
+      outerMat.color.copy(bodyMat.color);
+      outerMat.opacity = Math.min(1, level.outerOpacity * (1 + heat * level.flare * 0.5));
+    }
+    if (flareMat) {
+      flareMat.color.copy(bodyMat.color).lerp(WHITE, 0.35);
+      flareMat.opacity = heat * level.flare * 0.8;
+      flareMat.visible = flareMat.opacity > 0.01;
+    }
   };
   rim.onBeforeRender();
 

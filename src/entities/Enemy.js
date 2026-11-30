@@ -431,7 +431,8 @@ export class Enemy {
       if (this.rim8) this.rim8.visible = false;
       if (this.bandMesh) this.bandMesh.layers.set(LAYER.crisp);
       this.crisp = dressCrisp(this.group, this.body, cfg.radius, cfg.radius * 0.85, {
-        lift: this.type === 'heavy' ? 0.62 : undefined
+        lift: this.type === 'heavy' ? 0.62 : undefined,
+        rest: 0.6
       });
     }
 

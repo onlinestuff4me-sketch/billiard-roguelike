@@ -1566,7 +1566,7 @@ export class Player {
     if (crispBalls()) {
       this.halo.visible = false;
       this.core.layers.set(LAYER.crisp);
-      this.crisp = dressCrisp(this.group, this.body, PLAYER.radius, PLAYER.radius, { lift: 0.3 });
+      this.crisp = dressCrisp(this.group, this.body, PLAYER.radius, PLAYER.radius, { lift: 0.3, rest: 0.8 });
     }
 
     this.trail = new TrailRibbon(PLAYER.trailPoints, PLAYER.trailWidth, PALETTE.trail);

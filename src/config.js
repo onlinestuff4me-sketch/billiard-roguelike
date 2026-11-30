@@ -1177,9 +1177,14 @@ export const PALETTE = {
    * on its face. Color is here to make the numeral unnecessary at a glance,
    * not to replace it.
    */
+  // 1/6 AND 2/7 MOVED A STEP (2026-11-30, crisp-lit made the default): without
+  // the bloom compressing them, amber sat dE 20 from the danger red and pink
+  // dE 20 from the cue ball under deuteranopia (floors 24 and 26). The nearest
+  // pair that clears every floor in npm run palette: amber 4 dE yellower
+  // (was 0xf0c775), pink 7 dE deeper (was 0xe085c2).
   ballInk: {
-    1: 0xf0c775,
-    2: 0xe085c2,
+    1: 0xfad282,
+    2: 0xcd73af,
     3: 0xcccc00,
     4: 0x00aaff,
     // 5 TO 7 ARE THE STRIPES, and they repeat the first three hues on purpose.
@@ -1190,8 +1195,8 @@ export const PALETTE = {
     // the same yellow and the band is what tells them apart. So the band is
     // bone now (Enemy.stripeTexture) and it is the mark, not the hue.
     5: 0xcccc00,
-    6: 0xf0c775,
-    7: 0xe085c2
+    6: 0xfad282,
+    7: 0xcd73af
   },
   /**
    * The ink every ball's numeral is printed in.
@@ -1243,13 +1248,13 @@ export const CSS_PALETTE = {
   /* Mirrors PALETTE.ballInk, so a ball named in coaching copy can be inked in
      that ball's own color rather than in a generic "this is a ball" amber. */
   ballInk: {
-    1: '#f0c775',
-    2: '#e085c2',
+    1: '#fad282',
+    2: '#cd73af',
     3: '#cccc00',
     4: '#00aaff',
     5: '#cccc00',
-    6: '#f0c775',
-    7: '#e085c2'
+    6: '#fad282',
+    7: '#cd73af'
   },
   bone: '#eaf6ff',
   obsidian: '#02050b',
@@ -1272,26 +1277,33 @@ export const CSS_PALETTE = {
 export const LAYER = { world: 0, overlay: 1, crisp: 2 };
 
 /**
- * HOW A BALL'S EDGE IS DRAWN (on trial, from review: "balls seem to morph into
- * each other and into walls").
+ * HOW A BALL'S EDGE IS DRAWN (from review: "balls seem to morph into each other
+ * and into walls"; crisp-lit picked 2026-11-30, with more glow asked for).
  *
- *   current    as shipped: the ball is in the bloom, with a ground ring outside
- *              its edge (the cue ball's halo, an object ball's marker) and
- *              squash-and-stretch while it moves
+ *   current    as shipped before: the ball is in the bloom, with a ground ring
+ *              outside its edge (the cue ball's halo, an object ball's marker)
+ *              and squash-and-stretch while it moves
  *   crisp      the ball is left out of the bloom and draws its own light: a
  *              solid disc with a bright rim at the edge and nothing outside it.
  *              No ring on the felt, no squash. Edges are antialiased (MSAA).
  *   crisp-lit  crisp, plus a thin glow line on the felt just outside the edge
- *              (a few pixels, fading out). A neighbor's body covers it, so it
- *              never runs over another ball.
+ *              (about 2 px on a phone, fading out). THE DEFAULT.
+ *   crisp-glow, crisp-glow-strong
+ *              on trial: a wider, brighter glow (about 4 and 8 px), a dark
+ *              hairline between the rim and the glow so the edge stays a line,
+ *              and a flare while a ball is hot (struck, or the cue ball rolling)
+ *
+ * Every glow outside a ball is drawn ON THE FELT with the depth test on, so a
+ * neighbor's body and the cushions cover it: it can light the felt between two
+ * balls but never another ball or the rail.
  *
  * Read once at startup from localStorage `lightline-ball-look`, which a
  * `?balls=<look>` on the URL also sets. Presentation only: no physics, no
  * preview, no scoring reads it.
  */
 export const BALL_LOOK = {
-  look: 'current',
-  options: ['current', 'crisp', 'crisp-lit'],
+  look: 'crisp-lit',
+  options: ['current', 'crisp', 'crisp-lit', 'crisp-glow', 'crisp-glow-strong'],
   storageKey: 'lightline-ball-look',
   /** The rim: a band inside the edge, from this fraction of the radius out. */
   rimInner: 0.84,
@@ -1301,9 +1313,20 @@ export const BALL_LOOK = {
   /** The glow inside the rim: from this fraction of the radius, fading in. */
   innerGlowFrom: 0.5,
   innerGlowOpacity: 0.55,
-  /** crisp-lit: the outer line, as a fraction of the radius past the edge. */
-  outerGlow: 0.25,
-  outerGlowOpacity: 0.7
+  /**
+   * The glow outside the edge, per look, in fractions of the radius (a ball is
+   * about 7 px across the radius on a phone):
+   *   outer / outerOpacity  the glow on the felt, fading out
+   *   keyline               a dark hairline just outside the rim (0: none)
+   *   flare / flareReach    how much brighter, and how much further, a hot
+   *                         ball's glow gets (struck, flashing, rolling fast)
+   */
+  levels: {
+    crisp: { outer: 0, outerOpacity: 0, keyline: 0, flare: 0, flareReach: 0 },
+    'crisp-lit': { outer: 0.25, outerOpacity: 0.7, keyline: 0, flare: 0, flareReach: 0 },
+    'crisp-glow': { outer: 0.6, outerOpacity: 0.85, keyline: 0.1, flare: 0.7, flareReach: 1.0 },
+    'crisp-glow-strong': { outer: 1.1, outerOpacity: 1, keyline: 0.1, flare: 1, flareReach: 1.7 }
+  }
 };
 try {
   // `?balls=crisp` on the URL picks a look on a phone and remembers it
@@ -1317,7 +1340,7 @@ try {
 } catch {
   /* private mode, or not in a browser */
 }
-/** True for either crisp look. */
+/** True for every look but the old bloomed one. */
 export const crispBalls = () => BALL_LOOK.look !== 'current';
 
 /* ------------------------------------------------------------------ *

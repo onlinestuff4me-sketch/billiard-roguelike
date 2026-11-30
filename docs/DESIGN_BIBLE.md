@@ -118,14 +118,20 @@ box-value 26 · popup 26 · tick 13 · mission 18 · body 16 · label 11.
   · 2.0 · 4.0. GPU line width is 1 px everywhere, so anything thicker is a
   ribbon mesh (`Ribbon` in `Player.js`).
 - Hollow with a dashed edge = you drive through it. Solid = it stops you.
-- **Ball edges, on trial (2026-11-30, from review: "balls morph into each other
-  and into walls").** `BALL_LOOK` in `config.js`, default `current`; pick one on
-  a phone with `?balls=crisp`, `?balls=crisp-lit` or `?balls=current` (kept in
-  localStorage `lightline-ball-look`). `crisp`: the balls and the cue ball's
-  trail are left out of the bloom; each ball is a solid disc with a rim in its
-  own color inside the edge, no ring on the felt, no squash, and the cushions
-  are drawn with their nose on the line a ball actually stops at. `crisp-lit`
-  adds a thin fading line on the felt just outside the edge. Not decided.
+- **Ball edges (2026-11-30, from review: "balls morph into each other and into
+  walls"): `crisp-lit` picked, now the default** (`BALL_LOOK` in `config.js`).
+  The balls and the cue ball's trail are left out of the bloom; each ball is a
+  solid disc with a rim in its own color inside the edge, no ring on the felt,
+  no squash, and the cushions are drawn with their nose on the line a ball
+  actually stops at. A thin glow (about 2 px) fades out on the felt just
+  outside the edge. Every glow outside a ball is drawn on the felt with the
+  depth test on, so another ball or a cushion always covers it.
+  More glow was asked for; on trial: `crisp-glow` (about 4 px, a dark hairline
+  between rim and glow, a flare while a ball is hot) and `crisp-glow-strong`
+  (about 8 px, a bigger flare). Compare with `?balls=crisp-glow`,
+  `?balls=crisp-glow-strong`, `?balls=crisp-lit`, or `?balls=current` for the
+  old bloomed look (kept in localStorage `lightline-ball-look`). Ball inks 1/6
+  and 2/7 moved a step for color-blind separation (`PALETTE.ballInk`).
 - No icon set. Glyphs are built from table strokes: + ring, × diamond, chevron,
   pip, pocket ring, on a 16-unit grid.
 
