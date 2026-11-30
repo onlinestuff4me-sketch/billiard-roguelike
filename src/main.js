@@ -5269,7 +5269,7 @@ stage.addEventListener(
   { passive: false }
 );
 hud.onFreeze = () => tryFreeze();
-hud.onTargetBeaten = (bar) => game.state === 'playing' && !game.headless && !tutorial.running && polish.targetBeaten(bar, hud.tableValue);
+hud.onTargetBeaten = (bar) => game.state === 'playing' && !game.headless && !tutorial.running && polish.targetBeaten(bar, hud.tableValue, hud.scoreValue);
 
 /* ------------------------------------------------------------------ *
  * Resize handling

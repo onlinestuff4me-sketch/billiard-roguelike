@@ -112,7 +112,7 @@
     if (!E.cap('k-contact', 4, 0.05)) return;
     n = n || 0;
     var f = pent(10 + n) * rnd(8);
-    osc(E, { type: 'square', freq: f, dur: 0.06 + 0.04 * i, gain: 0.05 + 0.06 * i, lp: 6000, attack: 0.001, echo: 0.35 });
+    osc(E, { type: 'square', freq: f, dur: 0.06 + 0.04 * i, gain: 0.08 + 0.1 * i, lp: 6000, attack: 0.001, echo: 0.35 });
     bell(E, { freq: f * 2, dur: 0.12, gain: 0.03 + 0.05 * i, index: 1.6, echo: 0.2 });
     E.noise({ dur: 0.008, gain: 0.1 + 0.2 * i, filter: 'bandpass', freq: 3600, q: 0.9, attack: 0.0008 });
     if (i > 0.6) kick(E, { gain: 0.16 + 0.1 * i });
@@ -121,8 +121,9 @@
   C.rail = function (E, i) {
     if (!E.cap('k-rail', 3, 0.05)) return;
     // an acid blip: a saw through a resonant filter that snaps open
-    osc(E, { type: 'sawtooth', freq: 196 * rnd(20), dur: 0.1 + 0.05 * i, gain: 0.06 + 0.1 * i, lp: 350, lpEnd: 2600 + 2600 * i, sweep: 0.05, q: 9, attack: 0.002, echo: 0.3 });
-    hat(E, { gain: 0.03 + 0.04 * i });
+    osc(E, { type: 'sawtooth', freq: 196 * rnd(20), dur: 0.1 + 0.05 * i, gain: 0.2 + 0.26 * i, lp: 350, lpEnd: 2600 + 2600 * i, sweep: 0.05, q: 9, attack: 0.002, echo: 0.3 });
+    hat(E, { gain: 0.05 + 0.05 * i });
+    E.thump({ freq: 180, freqEnd: 110, dur: 0.06, gain: 0.08 + 0.12 * i, harm: 0.8 });
   };
   C.pot = function (E, n) {
     n = n || 0;
@@ -137,11 +138,12 @@
   /* ------------------------------ scoring ------------------------------- */
   C.note = function (E, i, bucket) {
     if (bucket === 'mult') {
-      stab(E, { freq: pent(5 + i) * 1.5, dur: 0.2, gain: 0.13, lp: 7000, lpEnd: 1600 });
-      clap(E, { gain: 0.09 });
+      stab(E, { freq: pent(5 + i) * 1.5, dur: 0.2, gain: 0.3, lp: 7000, lpEnd: 1600 });
+      clap(E, { gain: 0.12 });
     } else {
-      bell(E, { freq: pent(5 + i), dur: 0.3, gain: 0.14 });
-      coinPing(E, { gain: 0.035, delay: 0.02 });
+      bell(E, { freq: pent(5 + i), dur: 0.3, gain: 0.26 });
+      bell(E, { freq: pent(5 + i) * 2, dur: 0.16, gain: 0.1, echo: 0.1 });
+      coinPing(E, { gain: 0.06, delay: 0.02 });
     }
   };
   C.thud = function (E) { kick(E, { gain: 0.22 }); };
@@ -149,8 +151,8 @@
     // a reel stopping: clunk, then its bell
     E.thump({ freq: 150, freqEnd: 70, dur: 0.12, gain: 0.3, dry: true });
     E.noise({ dur: 0.02, gain: 0.2, filter: 'bandpass', freq: 2200, q: 1, attack: 0.001, dry: true });
-    bell(E, { freq: pent(10), dur: 0.36, gain: 0.12, delay: 0.03 });
-    bell(E, { freq: pent(12), dur: 0.4, gain: 0.1, delay: 0.09 });
+    bell(E, { freq: pent(10), dur: 0.36, gain: 0.2, delay: 0.03 });
+    bell(E, { freq: pent(12), dur: 0.4, gain: 0.17, delay: 0.09 });
   };
   C.slam = function (E) {
     E.duck(0.25, 0, 0.07, 0.02);
@@ -167,15 +169,15 @@
   C.tally = function (E, k, last) {
     // the payout counter: a fast two-note tick that creeps up, a bell every fourth
     var f = pent(10 + Math.floor(k / 3)) * (k % 2 ? st(7) : 1);
-    osc(E, { type: 'square', freq: f, dur: 0.05, gain: 0.06, lp: 5000, attack: 0.001 });
-    if (k % 4 === 0) bell(E, { freq: pent(15), dur: 0.12, gain: 0.05, echo: 0.1 });
+    osc(E, { type: 'square', freq: f, dur: 0.05, gain: 0.16, lp: 5000, attack: 0.001 });
+    if (k % 4 === 0) bell(E, { freq: pent(15), dur: 0.12, gain: 0.1, echo: 0.1 });
     if (last) { [0, 2, 4, 5].forEach(function (d, j) { bell(E, { freq: pent(10 + d), dur: 0.5, gain: 0.12, delay: 0.06 + j * 0.05 }); }); kick(E, { gain: 0.34, delay: 0.06 }); }
   };
   C.coin = function (E, k, falling) {
     if (!E.cap('k-coin', 3, 0.06)) return;
     var s = Math.min(k || 0, 12), r = st(falling ? -s : s);
-    bell(E, { freq: 1976 * r, ratio: 2.76, index: 1.2, dur: 0.1, gain: 0.08, echo: 0.1 });
-    bell(E, { freq: 2637 * r, ratio: 2.76, index: 1.2, dur: 0.2, gain: 0.08, delay: 0.05, echo: 0.2 });
+    bell(E, { freq: 1976 * r, ratio: 2.76, index: 1.2, dur: 0.1, gain: 0.17, echo: 0.1 });
+    bell(E, { freq: 2637 * r, ratio: 2.76, index: 1.2, dur: 0.2, gain: 0.17, delay: 0.05, echo: 0.2 });
   };
   C.kaching = function (E) {
     E.noise({ dur: 0.03, gain: 0.2, filter: 'bandpass', freq: 2400, q: 1, attack: 0.001, dry: true });
@@ -234,7 +236,7 @@
   C.scratch = function (E) {
     E.duck(0.5, 0, 0.05, 0.3);
     // the slot machine's "no win": four steps down, then a low buzz
-    [0, -1, -3, -6].forEach(function (d, k) { osc(E, { type: 'square', freq: pent(7) * st(d), dur: 0.09, gain: 0.09, lp: 2600, delay: k * 0.075 }); });
+    [0, -1, -3, -6].forEach(function (d, k) { osc(E, { type: 'square', freq: pent(7) * st(d), dur: 0.09, gain: 0.16, lp: 2600, delay: k * 0.075 }); });
     osc(E, { type: 'sawtooth', freq: 82, dur: 0.3, gain: 0.12, lp: 600, delay: 0.3 });
     osc(E, { type: 'sawtooth', freq: 87, dur: 0.3, gain: 0.12, lp: 600, delay: 0.3 });
     E.thump({ freq: 130, freqEnd: 45, dur: 0.3, gain: 0.34 });
@@ -267,9 +269,9 @@
 
   /* -------------------------- things on the table ----------------------- */
   C.x2 = function (E) {
-    stab(E, { freq: pent(7) * 1.5, dur: 0.12, gain: 0.14, lpEnd: 2500 });
-    stab(E, { freq: pent(7) * 3, dur: 0.34, gain: 0.16, lp: 9000, lpEnd: 1500, delay: STEP });
-    bell(E, { freq: pent(12) * 1.5, dur: 0.4, gain: 0.1, delay: STEP }); clap(E, { gain: 0.1, delay: STEP });
+    stab(E, { freq: pent(7) * 1.5, dur: 0.12, gain: 0.3, lpEnd: 2500 });
+    stab(E, { freq: pent(7) * 3, dur: 0.34, gain: 0.34, lp: 9000, lpEnd: 1500, delay: STEP });
+    bell(E, { freq: pent(12) * 1.5, dur: 0.4, gain: 0.16, delay: STEP }); clap(E, { gain: 0.12, delay: STEP }); kick(E, { gain: 0.3, delay: STEP });
     LLS.haptic(16);
   };
   C.mine = function (E) {
@@ -288,7 +290,7 @@
     LLS.haptic([10, 160, 30]);
   };
   C.freezeOff = function (E) { E.noise({ dur: 0.18, gain: 0.2, filter: 'highpass', freq: 3000, freqEnd: 7000, q: 0.6, dry: true }); for (var k = 0; k < 5; k++) coinPing(E, { delay: k * 0.02, gain: 0.05, freq: 3600 + k * 300 }); osc(E, { type: 'sawtooth', freq: 110, freqEnd: 440, dur: 0.24, gain: 0.08, lp: 2400 }); kick(E, { gain: 0.3, delay: 0.24 }); };
-  C.portal = function (E) { for (var k = 0; k < 4; k++) osc(E, { type: 'square', freq: pent(10 + k), dur: 0.05, gain: 0.06, lp: 5000, delay: k * 0.03, echo: 0.3 }); for (var j = 0; j < 4; j++) osc(E, { type: 'square', freq: pent(13 - j), dur: 0.05, gain: 0.06, lp: 5000, delay: 0.16 + j * 0.03, echo: 0.3 }); E.noise({ dur: 0.3, gain: 0.07, filter: 'bandpass', freq: 600, freqEnd: 4000, q: 2.5 }); };
+  C.portal = function (E) { for (var k = 0; k < 4; k++) osc(E, { type: 'square', freq: pent(10 + k), dur: 0.05, gain: 0.16, lp: 5000, delay: k * 0.03, echo: 0.3 }); for (var j = 0; j < 4; j++) osc(E, { type: 'square', freq: pent(13 - j), dur: 0.05, gain: 0.16, lp: 5000, delay: 0.16 + j * 0.03, echo: 0.3 }); E.noise({ dur: 0.3, gain: 0.07, filter: 'bandpass', freq: 600, freqEnd: 4000, q: 2.5 }); };
   C.bumper = function (E) { var v = rnd(40); kick(E, { gain: 0.3 }); bell(E, { freq: 1175 * v, ratio: 2, index: 2.5, dur: 0.3, gain: 0.13 }); bell(E, { freq: 1568 * v, ratio: 2, index: 2, dur: 0.2, gain: 0.08, delay: 0.03 }); LLS.haptic(14); };
   C.plus = function (E) { [10, 12, 14].forEach(function (d, k) { bell(E, { freq: pent(d), dur: 0.2, gain: 0.11, delay: k * 0.06 }); }); at(E, 0.55, function () { kick(E, { gain: 0.28 }); bell(E, { freq: pent(15), dur: 0.25, gain: 0.1 }); }); };
   C.upgrade = function (E) { for (var k = 0; k < 6; k++) bell(E, { freq: pent(5 + k * 2), dur: 0.25, gain: 0.09, delay: k * 0.045 }); stab(E, { notes: [pent(10), pent(12), pent(15)], dur: 0.5, gain: 0.18, lpEnd: 1200, delay: 0.27 }); kick(E, { gain: 0.3, delay: 0.27 }); };
@@ -303,8 +305,8 @@
   C.cutin = function (E) { riser(E, { dur: 0.16, gain: 0.1 }); at(E, 0.17, function () { kick(E, { gain: 0.4 }); clap(E, { gain: 0.12 }); stab(E, { notes: [pent(5), pent(8)], dur: 0.18, gain: 0.16, lpEnd: 1600 }); }); };
 
   /* ------------------------------ menus, shop --------------------------- */
-  C.tap = function (E) { osc(E, { type: 'square', freq: pent(15) * rnd(10), dur: 0.035, gain: 0.05, lp: 6000, attack: 0.001, echo: 0.15 }); };
-  C.back = function (E) { osc(E, { type: 'square', freq: pent(10), dur: 0.04, gain: 0.05, lp: 4000, attack: 0.001 }); };
+  C.tap = function (E) { osc(E, { type: 'square', freq: pent(15) * rnd(10), dur: 0.04, gain: 0.16, lp: 6000, attack: 0.001, echo: 0.15 }); };
+  C.back = function (E) { osc(E, { type: 'square', freq: pent(10), dur: 0.05, gain: 0.16, lp: 4000, attack: 0.001 }); };
   C.card = function (E) { riser(E, { dur: 0.2, gain: 0.08 }); at(E, 0.2, function () { kick(E, { gain: 0.34 }); bell(E, { freq: pent(10), dur: 0.3, gain: 0.09 }); }); };
   C.reroll = function (E) {
     // the reels: fast ticks slowing to a stop, then the bell
@@ -312,12 +314,12 @@
     at(E, 0.54, function () { C.lock(E); });
   };
   C.sell = function (E) { [0, 1, 2].forEach(function (k) { at(E, k * 0.07, function () { C.coin(E, 4 - k * 2, true); }); }); };
-  C.ach = function (E) { [10, 12, 14, 17].forEach(function (d, k) { bell(E, { freq: pent(d), dur: 0.4, gain: 0.1, delay: k * STEP / 2 }); }); hat(E, { open: true, gain: 0.05, delay: STEP * 1.5 }); };
-  C.derez = function (E) { E.noise({ dur: 0.35, gain: 0.12, freq: 3000, freqEnd: 300, q: 1.2, dry: true }); for (var k = 0; k < 5; k++) osc(E, { type: 'square', freq: pent(14 - k * 2), dur: 0.04, gain: 0.05, lp: 4000, delay: k * 0.05 }); };
+  C.ach = function (E) { [10, 12, 14, 17].forEach(function (d, k) { bell(E, { freq: pent(d), dur: 0.4, gain: 0.17, delay: k * STEP / 2 }); }); hat(E, { open: true, gain: 0.05, delay: STEP * 1.5 }); };
+  C.derez = function (E) { E.noise({ dur: 0.35, gain: 0.12, freq: 3000, freqEnd: 300, q: 1.2, dry: true }); for (var k = 0; k < 5; k++) osc(E, { type: 'square', freq: pent(14 - k * 2), dur: 0.04, gain: 0.12, lp: 4000, delay: k * 0.05 }); };
   C.boot = function (E) { riser(E, { dur: 0.36, gain: 0.08 }); for (var k = 0; k < 4; k++) osc(E, { type: 'square', freq: pent(5 + k * 2), dur: 0.05, gain: 0.06, lp: 5000, delay: 0.06 + k * 0.07, echo: 0.2 }); kick(E, { gain: 0.32, delay: 0.38 }); bell(E, { freq: pent(12), dur: 0.3, gain: 0.08, delay: 0.38 }); };
-  C.aimIn = function (E) { E.noise({ dur: 0.2, gain: 0.05, filter: 'lowpass', freq: 1400, freqEnd: 350, q: 0.7, dry: true }); };
-  C.aimCancel = function (E) { osc(E, { type: 'square', freq: pent(7), freqEnd: pent(5), dur: 0.08, gain: 0.04, lp: 3000 }); };
-  C.rezTick = function (E, k) { bell(E, { freq: pent(10 + Math.max(0, Math.min(9, k || 0))), dur: 0.14, gain: 0.08, echo: 0.2 }); osc(E, { type: 'square', freq: pent(5 + (k || 0)), dur: 0.03, gain: 0.04, lp: 4000 }); };
+  C.aimIn = function (E) { E.noise({ dur: 0.2, gain: 0.12, filter: 'lowpass', freq: 1400, freqEnd: 350, q: 0.7, dry: true }); };
+  C.aimCancel = function (E) { osc(E, { type: 'square', freq: pent(7), freqEnd: pent(5), dur: 0.08, gain: 0.1, lp: 3000 }); };
+  C.rezTick = function (E, k) { bell(E, { freq: pent(10 + Math.max(0, Math.min(9, k || 0))), dur: 0.14, gain: 0.18, echo: 0.2 }); osc(E, { type: 'square', freq: pent(5 + (k || 0)), dur: 0.03, gain: 0.1, lp: 4000 }); };
   C.rezRun = function (E) { for (var k = 0; k < 5; k++) (function (k) { at(E, k * 0.11, function () { C.rezTick(E, k); }); })(k); };
   C.target = function (E) { clap(E, { gain: 0.1 }); bell(E, { freq: pent(10), dur: 0.2, gain: 0.12 }); bell(E, { freq: pent(12), dur: 0.2, gain: 0.12, delay: STEP / 2 }); bell(E, { freq: pent(15), dur: 0.5, gain: 0.12, delay: STEP }); kick(E, { gain: 0.3, delay: STEP }); };
   C.menuBoot = function (E) { for (var k = 0; k < 9; k++) osc(E, { type: 'square', freq: pent(10 + (k % 5)), dur: 0.03, gain: 0.04, lp: 5000, delay: 0.06 + k * 0.045 }); riser(E, { dur: 0.4, gain: 0.05, delay: 0.38 }); at(E, 0.82, function () { kick(E, { gain: 0.3 }); stab(E, { notes: [pent(5), pent(7), pent(10)], dur: 0.5, gain: 0.14, lpEnd: 900 }); }); };
@@ -346,6 +348,96 @@
   M.strikeFull = function (E) { C.strike(E, 1); };
   M.rail = function (E) { C.rail(E, 0.9); };
   M.buy = C.kaching;
+
+  /* --------------------- second and third versions of the key moments --------------------- */
+  // STRIKE B: laser. No kick; a zap, a clap and an echoing blip.
+  C.strikeB = function (E, p) {
+    if (p == null) p = 1;
+    osc(E, { type: 'square', freq: 3200 + 1600 * p, freqEnd: 240, dur: 0.09 + 0.07 * p, gain: 0.2 + 0.16 * p, lp: 8000, lpEnd: 900, q: 6, echo: 0.4 });
+    clap(E, { gain: 0.14 + 0.1 * p });
+    bell(E, { freq: pent(10), dur: 0.18, gain: 0.1 + 0.08 * p, delay: 0.02 });
+    LLS.haptic(p > 0.9 ? 24 : 12);
+  };
+  // STRIKE C: club. A heavy kick, an off-beat open hat, a low acid note.
+  C.strikeC = function (E, p) {
+    if (p == null) p = 1;
+    kick(E, { gain: 0.34 + 0.24 * p });
+    hat(E, { open: true, gain: 0.05 + 0.05 * p, delay: STEP });
+    osc(E, { type: 'sawtooth', freq: 65.4, dur: 0.16 + 0.1 * p, gain: 0.1 + 0.1 * p, lp: 300, lpEnd: 1800 + 2400 * p, sweep: 0.08, q: 10 });
+    LLS.haptic(p > 0.9 ? 24 : 12);
+  };
+  // POT B: coin cascade. The drop, then coins pouring into the tray.
+  C.potB = function (E, n) {
+    n = n || 0;
+    kick(E, { gain: 0.34 });
+    bell(E, { freq: pent(10 + n), dur: 0.4, gain: 0.13, delay: 0.02 });
+    for (var k = 0; k < 10; k++) coinPing(E, { delay: 0.08 + k * 0.038 + Math.random() * 0.012, gain: 0.06 - k * 0.003, freq: 2400 + n * 150 });
+    LLS.haptic(18);
+  };
+  // POT C: reel stop. A clunk, the reel's bell, and a stab that climbs with each pot.
+  C.potC = function (E, n) {
+    n = n || 0;
+    E.thump({ freq: 160, freqEnd: 60, dur: 0.16, gain: 0.36, dry: true });
+    E.noise({ dur: 0.02, gain: 0.22, filter: 'bandpass', freq: 2000, q: 1, attack: 0.001, dry: true });
+    stab(E, { notes: [pent(5 + n), pent(7 + n), pent(9 + n)], dur: 0.2, gain: 0.2, lpEnd: 1800, delay: 0.03 });
+    bell(E, { freq: pent(12 + n), dur: 0.4, gain: 0.11, delay: 0.03 + STEP });
+    LLS.haptic(18);
+  };
+  // SLAM B: jackpot siren. The hit, then a two-note siren and coins.
+  C.slamB = function (E) {
+    E.duck(0.25, 0, 0.07, 0.02);
+    at(E, 0.09, function () {
+      E.duck(0.65, 0, 0.05, 0.3);
+      kick(E, { gain: 0.5 }); clap(E, { gain: 0.16 });
+      for (var k = 0; k < 6; k++) osc(E, { type: 'sawtooth', freq: k % 2 ? pent(12) : pent(10), dur: STEP * 0.95, gain: 0.09, lp: 5000, lpEnd: 2000, q: 2, delay: k * STEP, echo: 0.2 });
+      for (var j = 0; j < 10; j++) coinPing(E, { delay: 0.1 + j * 0.05, gain: 0.05 });
+      kick(E, { gain: 0.4, delay: STEP * 2 }); kick(E, { gain: 0.4, delay: STEP * 4 });
+    });
+    LLS.haptic([0, 90, 40]);
+  };
+  // SLAM C: the drop. A sub hit and one long chord through a closing filter; no bells.
+  C.slamC = function (E) {
+    E.duck(0.2, 0, 0.09, 0.02);
+    at(E, 0.11, function () {
+      E.duck(0.6, 0, 0.06, 0.4);
+      E.thump({ freq: 150, freqEnd: 34, dur: 0.7, gain: 0.55, harm: 1, dry: true });
+      E.noise({ dur: 0.9, gain: 0.09, filter: 'highpass', freq: 5000, q: 0.7, attack: 0.002, dry: true });
+      stab(E, { notes: [pent(0), pent(5), pent(7), pent(10)], dur: 0.9, gain: 0.34, lp: 11000, lpEnd: 350, hold: 0.1, echo: 0.35 });
+    });
+    LLS.haptic([0, 110, 60]);
+  };
+  // CLEAR B: payout. A long coin waterfall under a rising run of bells, a siren on top.
+  C.clearB = function (E) {
+    E.duck(0.3, 0, 0.06, 0.02);
+    at(E, 0.08, function () {
+      kick(E, { gain: 0.5 }); clap(E, { gain: 0.16 });
+      for (var k = 0; k < 26; k++) coinPing(E, { delay: k * 0.045 + Math.random() * 0.015, gain: 0.06, freq: 2200 + (k % 6) * 180 });
+      for (var j = 0; j < 8; j++) bell(E, { freq: pent(10 + j), dur: 0.3, gain: 0.1, delay: j * STEP });
+      for (var q = 0; q < 8; q++) osc(E, { type: 'sawtooth', freq: q % 2 ? pent(17) : pent(15), dur: STEP * 0.9, gain: 0.05, lp: 5000, delay: STEP * 4 + q * STEP, echo: 0.2 });
+      stab(E, { notes: [pent(10), pent(12), pent(15)], dur: 0.9, gain: 0.26, lpEnd: 700, hold: 0.2, delay: STEP * 8 });
+      kick(E, { gain: 0.5, delay: STEP * 8 });
+    });
+    LLS.haptic([0, 80, 30, 30, 30, 30, 60]);
+  };
+  // CLEAR C: anthem. Three stabbed chords and the kick on every beat; a rave riff, few bells.
+  C.clearC = function (E) {
+    E.duck(0.3, 0, 0.06, 0.02);
+    at(E, 0.08, function () {
+      var riff = [[5, 7, 10], [5, 7, 10], [8, 10, 13], [7, 9, 12], [10, 12, 15, 17]];
+      var when = [0, 1.5, 3, 4.5, 6];
+      riff.forEach(function (ch, j) { stab(E, { notes: ch.map(pent), dur: j === 4 ? 1.1 : 0.16, gain: 0.3, lp: 10000, lpEnd: j === 4 ? 600 : 2200, hold: j === 4 ? 0.25 : 0, delay: when[j] * STEP * 2 }); });
+      for (var b = 0; b < 7; b++) { kick(E, { gain: 0.48, delay: b * STEP * 2 }); hat(E, { open: true, gain: 0.06, delay: b * STEP * 2 + STEP }); }
+      clap(E, { gain: 0.15, delay: STEP * 2 }); clap(E, { gain: 0.15, delay: STEP * 6 }); clap(E, { gain: 0.15, delay: STEP * 10 });
+      trill(E, { lo: pent(15), hi: pent(17), n: 10, gain: 0.06, delay: STEP * 12 });
+    });
+    LLS.haptic([0, 80, 30, 30, 30, 30, 60]);
+  };
+  M.strikeB = function (E) { C.strikeB(E, 0.65); };
+  M.strikeC = function (E) { C.strikeC(E, 0.65); };
+  M.strikeFullB = function (E) { C.strikeB(E, 1); };
+  M.strikeFullC = function (E) { C.strikeC(E, 1); };
+  M.pots3B = function (E) { [0, 0.5, 1].forEach(function (d, k) { at(E, d, function () { C.potB(E, k * 2); }); }); };
+  M.pots3C = function (E) { [0, 0.5, 1].forEach(function (d, k) { at(E, d, function () { C.potC(E, k * 2); }); }); };
 
   window.LLK = { C: C, M: M };
 })();

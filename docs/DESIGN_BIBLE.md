@@ -769,8 +769,9 @@ off). Presentation only: none changes a shot, the aim or the score.
 
 **Still on trial (off):** `target`, a TARGET BEATEN banner when the score
 passes the target mid-table. Liked as a moment; **the banner must never cover
-the target**, so it now sits under the TARGET line (and under an achievement
-plate if one is showing).
+the target**, so three placements are on trial: `under` the TARGET line (and
+under an achievement plate if one is showing), a `band` across the head of
+the table, or a `tag` beside YOUR SCORE.
 
 **Sound:** the first sound pass (dry clicks, thumps, a new mix bus) was
 rejected whole in the same review: "these sound AI-made. We need sounds that

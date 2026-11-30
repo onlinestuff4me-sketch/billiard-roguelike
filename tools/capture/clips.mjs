@@ -88,7 +88,19 @@ const CLIPS = {
     await cap.start(); await cap.load(5); await cap.run(1200);
     return cap.clip(this.file, 7000, { crf: 30 });
   } },
-  target: { polish: { target: 'beat' }, async play(cap) {
+  'target-under': { polish: { target: 'under' }, async play(cap) {
+    await cap.start(); await cap.load(1); await cap.run(400);
+    await cap.shoot(290, 1);
+    await cap.until(() => window.__game.rules.roomScore > 0, 30000);
+    return cap.clip(this.file, 5000, { crop: { x: 0, y: 0, w: 390, h: 280 } });
+  } },
+  'target-band': { polish: { target: 'band' }, async play(cap) {
+    await cap.start(); await cap.load(1); await cap.run(400);
+    await cap.shoot(290, 1);
+    await cap.until(() => window.__game.rules.roomScore > 0, 30000);
+    return cap.clip(this.file, 5000, { crop: { x: 0, y: 0, w: 390, h: 280 } });
+  } },
+  'target-tag': { polish: { target: 'tag' }, async play(cap) {
     await cap.start(); await cap.load(1); await cap.run(400);
     await cap.shoot(290, 1);
     await cap.until(() => window.__game.rules.roomScore > 0, 30000);

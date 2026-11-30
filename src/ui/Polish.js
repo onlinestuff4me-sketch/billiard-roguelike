@@ -11,7 +11,7 @@
  *   idle      nothing happening: the table stays alive               breathe
  *   menu      the home screen boots; panels arrive; buttons dip      boot
  *   flash     the full-power strike: light from the ball, no whiteout  soft
- *   target    the score passes the target mid-table (on trial)       beat
+ *   target    the score passes the target mid-table (on trial)       under | band | tag
  *
  * THE PICKS (review round 1), now the defaults: contact, rack, idle, menu
  * and flash are on. Rejected and deleted: the rail light-run and the pocket
@@ -28,7 +28,7 @@ export const POLISH_OPTIONS = {
   contact: ['snap'],
   rack: ['rez'],
   idle: ['breathe'],
-  target: ['beat'],
+  target: ['under', 'band', 'tag'],
   menu: ['boot'],
   flash: ['soft']
 };
@@ -57,6 +57,7 @@ const CSS = `
 .po-beam { width: 2px; margin-left: -1px; background: linear-gradient(180deg, transparent, currentColor 70%, #fff); box-shadow: 0 0 8px currentColor; transform-origin: 50% 100%; mix-blend-mode: screen; }
 .po-glint { width: 84px; height: 4px; margin: -2px 0 0 -84px; background: linear-gradient(90deg, transparent, ${LIT} 45%, ${CYAN} 85%, #fff); box-shadow: 0 0 12px 1px ${CYAN}; mix-blend-mode: screen; opacity: 0; transform-origin: 100% 50%; }
 .po-chip { font: 700 11px/1 Orbitron, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #02050b; background: ${CYAN}; padding: 6px 9px 5px; transform: translate(-50%, 0); clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); white-space: nowrap; }
+.po-band { height: 24px; font: 700 12px/24px Orbitron, sans-serif; letter-spacing: 0.3em; text-transform: uppercase; text-align: center; color: #02050b; background: linear-gradient(90deg, transparent, ${CYAN} 12%, ${INK} 50%, ${CYAN} 88%, transparent); box-shadow: 0 0 18px rgba(34, 232, 255, 0.5); white-space: nowrap; }
 .po-sweep { background: linear-gradient(90deg, transparent, #fff, transparent); mix-blend-mode: screen; }
 .po-under { height: 2px; background: linear-gradient(90deg, transparent, ${CYAN} 20%, ${INK} 50%, ${CYAN} 80%, transparent); box-shadow: 0 0 12px ${CYAN}; transform-origin: 50% 50%; }
 `;
@@ -315,7 +316,7 @@ export class Polish {
    * changes without being shown to change. The bar takes a sweep of white,
    * a ring leaves the tick, and a TARGET BEATEN chip pops under it.
    * ---------------------------------------------------------------- */
-  targetBeaten(bar, label) {
+  targetBeaten(bar, label, score) {
     if (!this.on('target') || !bar) return;
     const host = this.layer.getBoundingClientRect();
     const r = bar.getBoundingClientRect();
@@ -342,7 +343,30 @@ export class Polish {
     ring.style.width = ring.style.height = '14px';
     this.anim(ring, [{ transform: 'translate(-50%,-50%) scale(0.6)', opacity: 1 }, { transform: 'translate(-50%,-50%) scale(3.2)', opacity: 0 }], { duration: 480, delay: 220, easing: DRAW });
     this._gone(ring, 760);
+    const style = this.on('target');
+    if (style === 'band') {
+      // a band of light across the head of the table, wiped on and off
+      const tl = this.toPx(-this.arena.width / 2, -this.arena.height / 2);
+      const tr = this.toPx(this.arena.width / 2, -this.arena.height / 2);
+      const band = el('b', 'po-band', this.root);
+      band.textContent = 'Target beaten';
+      band.style.left = `${tl.x}px`;
+      band.style.width = `${tr.x - tl.x}px`;
+      band.style.top = `${Math.max(under + 10, tl.y + 26)}px`;
+      this.anim(band, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 260, delay: 240, easing: DRAW }).then(() => this.anim(band, [{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 0 100%)' }], { duration: 240, delay: 1000, easing: 'ease-in' }).then(() => band.remove()));
+      return;
+    }
     const chip = el('b', 'po-chip', this.root);
+    if (style === 'tag') {
+      // a tag beside YOUR SCORE: the figure that did it wears the news
+      const sr = (score || bar).getBoundingClientRect();
+      chip.textContent = 'Beaten';
+      chip.style.left = `${sr.right - host.left + 8}px`;
+      chip.style.top = `${sr.top - host.top + sr.height / 2 - 11}px`;
+      chip.style.transform = 'none';
+      this.anim(chip, [{ transform: 'translateX(-10px) scale(0.6)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, delay: 240, easing: POP }).then(() => this.anim(chip, [{ opacity: 1 }, { opacity: 0 }], { duration: 220, delay: 1100, easing: 'ease-in' }).then(() => chip.remove()));
+      return;
+    }
     chip.textContent = 'Target beaten';
     chip.style.left = `${x + r.width / 2}px`;
     chip.style.top = `${under + 8}px`;
