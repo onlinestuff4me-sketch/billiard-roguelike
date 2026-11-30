@@ -767,16 +767,26 @@ off). Presentation only: none changes a shot, the aim or the score.
 **Rejected, and deleted:** light running along a rail on a hit; the pocket
 "gulp" (a ring closing on the mouth, ticks round the lip).
 
-**Still on trial (off):** `target`, a TARGET BEATEN banner when the score
-passes the target mid-table. Liked as a moment; **the banner must never cover
-the target**, so three placements are on trial: `under` the TARGET line (and
-under an achievement plate if one is showing), a `band` across the head of
-the table, or a `tag` beside YOUR SCORE.
+**Tables** (round 2): Tables 3, 4, 6, 7 and 10 have their own layouts,
+measured (`tools/review/levels2.json`). Table 4's two-in-one is a carom: the
+1 into the side pocket and the cue ball on into the 2. Table 10's free-shot
+ring sits on a bank line. Table 8 waits on a clearer teleport.
 
-**Sound:** the first sound pass (dry clicks, thumps, a new mix bus) was
-rejected whole in the same review: "these sound AI-made. We need sounds that
-are like casino slot machine sounds, highly energetic and techno." §9 stays
-as built until a pass in that direction is picked.
+- **Passing the target is a moment** (`target`, round 2): when the score
+  passes the target mid-table the bar takes a sweep of white, a ring leaves
+  its end, and a band of light the width of the table wipes on across its
+  head rail, says TARGET BEATEN, and wipes off after a second. **The banner
+  never covers the target** (from review): a chip on the TARGET figure, one
+  under it and a tag beside the score were all turned down.
+
+**Sound:** two synthesized passes were rejected in review. The first (dry
+clicks, thumps, a new mix bus): "these sound AI-made. We need sounds that are
+like casino slot machine sounds, highly energetic and techno." The second
+(synthesized bells, coins, kicks and stabs with a tempo echo): "not enough
+excitement or casino-vibe, still a bit muted, and lack clarity and simplicity
+(lots of echoing and repeating of sounds where there should just be a single
+sound)." Decided: **recorded sounds** for the signature moments, one clear
+sound per event, no echo tails. §9 stays as built until those are picked.
 
 **Phones** (`RENDER.adaptive`): frame time is measured, and when its rolling
 average stays above 22 ms for two seconds quality steps down once, never

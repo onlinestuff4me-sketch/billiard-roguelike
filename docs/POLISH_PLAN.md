@@ -366,6 +366,21 @@ Proposal (item F2): measure before changing. Add a frame-time probe (a rolling a
 | F1 · Contact | Approved | On by default. |
 | F2 · Phones | Approved | Frame-time probe (`?fps`), one-way step down (pixel ratio, then bloom), reported once in the anonymous stats as `quality`. Not yet timed on a real phone. |
 
+### Round 2 (30 November 2026)
+
+| Item | Verdict | What happened |
+| --- | --- | --- |
+| L3 · Table 3 | Approved | New layout in `tables.json`: a kick off the right rail into the 8 (3° wide, pays 170). Robust line clears, 640. Target 300. |
+| L4 · Table 4 | Approved | New layout: a carom two-in-one, the 1 into the side pocket and the cue ball on into the 2 (3° wide, pays 240, no scratch inside the window). Robust line clears, 1155. Target 575. |
+| L6 · Table 6 | Approved | New layout: its own rack, a mine on the straight line to the ×2 ring. Robust line clears, 835, without the ring (the safe ring route is 2° wide); approved as shown. Target 475. |
+| L7 · Table 7 | Approved | New layout: a diagonal rack, the freeze ring on shot one (3° wide). Robust line clears, 730. Target 450. |
+| L8 · Table 8 | Maybe | "Can we make the teleportation animation a bit more visible/obvious?" Layout held; a clearer teleport comes back in round 3. |
+| L10 · Table 10 | Approved | New layout: off the left rail, through the +1 ring, into the 1 (3° wide). Robust line clears, 1465. Target 1050. |
+| K1, K2 · Sound | Rejected | "These don't have enough excitement or casino-vibe, they still feel a bit muted, and lack clarity and simplicity (lots of echoing and repeating of sounds where there should just be a single sound)." K3 to K6 were left without a verdict. |
+| KQ · Recorded sounds | Approved | Round 3 uses recordings for the signature sounds, one clear sound per event. Waiting on the choice of source library. |
+| U2b · Banner as a band | Approved | On by default. |
+| U2a, U2c · Banner under the target, tag beside the score | Rejected | Deleted. |
+
 ## 9. Round 2 (out for review)
 
 What came back from the round 1 decisions for another go. Review page: https://claude.ai/artifact/KgkbF4opgtwMR43egpJgYu (private to the owner).

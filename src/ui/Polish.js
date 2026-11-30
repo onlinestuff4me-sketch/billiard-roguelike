@@ -11,12 +11,13 @@
  *   idle      nothing happening: the table stays alive               breathe
  *   menu      the home screen boots; panels arrive; buttons dip      boot
  *   flash     the full-power strike: light from the ball, no whiteout  soft
- *   target    the score passes the target mid-table (on trial)       under | band | tag
+ *   target    the score passes the target mid-table                  band
+ *   portal    a ball goes through a ring (on trial, off)             warp
  *
- * THE PICKS (review round 1), now the defaults: contact, rack, idle, menu
- * and flash are on. Rejected and deleted: the rail light-run and the pocket
- * gulp. Target is still on trial (its banner must not cover the target),
- * so it stays off.
+ * THE PICKS (review rounds 1 and 2), all on by default. Rejected and deleted:
+ * the rail light-run, the pocket gulp, and two other places for the target
+ * banner (under the TARGET line, a tag beside the score). The banner is a
+ * band across the head of the table: it must never cover the target.
  *
  * Everything here is presentation. Nothing changes a shot, the aim preview or
  * the score (the contact's held beat is a hit-stop: time, not physics). DOM
@@ -28,7 +29,8 @@ export const POLISH_OPTIONS = {
   contact: ['snap'],
   rack: ['rez'],
   idle: ['breathe'],
-  target: ['under', 'band', 'tag'],
+  portal: ['warp'],
+  target: ['band'],
   menu: ['boot'],
   flash: ['soft']
 };
@@ -37,7 +39,8 @@ export const POLISH_DEFAULTS = {
   contact: 'snap',
   rack: 'rez',
   idle: 'breathe',
-  target: 'off',
+  portal: 'off',
+  target: 'band',
   menu: 'boot',
   flash: 'soft'
 };
@@ -45,8 +48,8 @@ export const POLISH_DEFAULTS = {
 const CYAN = '#22e8ff';
 const LIT = '#3a87a8';
 const INK = '#e9f8ff';
+const MINT = '#2ef2c4';
 const DRAW = 'cubic-bezier(0.16, 1, 0.3, 1)';
-const POP = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
 
 const CSS = `
 .polish { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 6; }
@@ -56,8 +59,8 @@ const CSS = `
 .po-tick { height: 2px; margin-top: -1px; transform-origin: 0 50%; background: currentColor; box-shadow: 0 0 6px currentColor; mix-blend-mode: screen; }
 .po-beam { width: 2px; margin-left: -1px; background: linear-gradient(180deg, transparent, currentColor 70%, #fff); box-shadow: 0 0 8px currentColor; transform-origin: 50% 100%; mix-blend-mode: screen; }
 .po-glint { width: 84px; height: 4px; margin: -2px 0 0 -84px; background: linear-gradient(90deg, transparent, ${LIT} 45%, ${CYAN} 85%, #fff); box-shadow: 0 0 12px 1px ${CYAN}; mix-blend-mode: screen; opacity: 0; transform-origin: 100% 50%; }
-.po-chip { font: 700 11px/1 Orbitron, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #02050b; background: ${CYAN}; padding: 6px 9px 5px; transform: translate(-50%, 0); clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); white-space: nowrap; }
 .po-band { height: 24px; font: 700 12px/24px Orbitron, sans-serif; letter-spacing: 0.3em; text-transform: uppercase; text-align: center; color: #02050b; background: linear-gradient(90deg, transparent, ${CYAN} 12%, ${INK} 50%, ${CYAN} 88%, transparent); box-shadow: 0 0 18px rgba(34, 232, 255, 0.5); white-space: nowrap; }
+.po-bolt { height: 4px; margin-top: -2px; transform-origin: 0 50%; background: repeating-linear-gradient(90deg, #fff 0 10px, ${MINT} 10px 22px, transparent 22px 28px); box-shadow: 0 0 14px 2px ${MINT}; mix-blend-mode: screen; }
 .po-sweep { background: linear-gradient(90deg, transparent, #fff, transparent); mix-blend-mode: screen; }
 .po-under { height: 2px; background: linear-gradient(90deg, transparent, ${CYAN} 20%, ${INK} 50%, ${CYAN} 80%, transparent); box-shadow: 0 0 12px ${CYAN}; transform-origin: 50% 50%; }
 `;
@@ -316,7 +319,7 @@ export class Polish {
    * changes without being shown to change. The bar takes a sweep of white,
    * a ring leaves the tick, and a TARGET BEATEN chip pops under it.
    * ---------------------------------------------------------------- */
-  targetBeaten(bar, label, score) {
+  targetBeaten(bar, label) {
     if (!this.on('target') || !bar) return;
     const host = this.layer.getBoundingClientRect();
     const r = bar.getBoundingClientRect();
@@ -343,34 +346,15 @@ export class Polish {
     ring.style.width = ring.style.height = '14px';
     this.anim(ring, [{ transform: 'translate(-50%,-50%) scale(0.6)', opacity: 1 }, { transform: 'translate(-50%,-50%) scale(3.2)', opacity: 0 }], { duration: 480, delay: 220, easing: DRAW });
     this._gone(ring, 760);
-    const style = this.on('target');
-    if (style === 'band') {
-      // a band of light across the head of the table, wiped on and off
-      const tl = this.toPx(-this.arena.width / 2, -this.arena.height / 2);
-      const tr = this.toPx(this.arena.width / 2, -this.arena.height / 2);
-      const band = el('b', 'po-band', this.root);
-      band.textContent = 'Target beaten';
-      band.style.left = `${tl.x}px`;
-      band.style.width = `${tr.x - tl.x}px`;
-      band.style.top = `${Math.max(under + 10, tl.y + 26)}px`;
-      this.anim(band, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 260, delay: 240, easing: DRAW }).then(() => this.anim(band, [{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 0 100%)' }], { duration: 240, delay: 1000, easing: 'ease-in' }).then(() => band.remove()));
-      return;
-    }
-    const chip = el('b', 'po-chip', this.root);
-    if (style === 'tag') {
-      // a tag beside YOUR SCORE: the figure that did it wears the news
-      const sr = (score || bar).getBoundingClientRect();
-      chip.textContent = 'Beaten';
-      chip.style.left = `${sr.right - host.left + 8}px`;
-      chip.style.top = `${sr.top - host.top + sr.height / 2 - 11}px`;
-      chip.style.transform = 'none';
-      this.anim(chip, [{ transform: 'translateX(-10px) scale(0.6)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, delay: 240, easing: POP }).then(() => this.anim(chip, [{ opacity: 1 }, { opacity: 0 }], { duration: 220, delay: 1100, easing: 'ease-in' }).then(() => chip.remove()));
-      return;
-    }
-    chip.textContent = 'Target beaten';
-    chip.style.left = `${x + r.width / 2}px`;
-    chip.style.top = `${under + 8}px`;
-    this.anim(chip, [{ transform: 'translate(-50%, -8px) scale(0.6)', opacity: 0 }, { transform: 'translate(-50%, 0) scale(1)', opacity: 1 }], { duration: 300, delay: 240, easing: POP }).then(() => this.anim(chip, [{ transform: 'translate(-50%, 0) scale(1)', opacity: 1 }, { transform: 'translate(-50%, -6px) scale(0.96)', opacity: 0 }], { duration: 220, delay: 1100, easing: 'ease-in' }).then(() => chip.remove()));
+    // a band of light across the head of the table, wiped on and off
+    const tl = this.toPx(-this.arena.width / 2, -this.arena.height / 2);
+    const tr = this.toPx(this.arena.width / 2, -this.arena.height / 2);
+    const band = el('b', 'po-band', this.root);
+    band.textContent = 'Target beaten';
+    band.style.left = `${tl.x}px`;
+    band.style.width = `${tr.x - tl.x}px`;
+    band.style.top = `${Math.max(under + 10, tl.y + 26)}px`;
+    this.anim(band, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 260, delay: 240, easing: DRAW }).then(() => this.anim(band, [{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 0 100%)' }], { duration: 240, delay: 1000, easing: 'ease-in' }).then(() => band.remove()));
   }
 
   /* ---------------------------------------------------------------- *
@@ -434,8 +418,93 @@ export class Polish {
     this._gone(d, 340);
   }
 
+  /* ---------------------------------------------------------------- *
+   * PORTAL (on trial): a ball goes in one ring and out the other, and it
+   * shows (review round 2: "make the teleportation more visible"). The ring
+   * it enters closes on it, a bolt runs the line between the two rings, the
+   * far ring bursts in the ball's color, and the table holds for a beat.
+   * Seen from the ball's own jump between two frames, so the crossing in
+   * the physics is not touched.
+   * ---------------------------------------------------------------- */
+  _updatePortal({ balls, rings, ink }) {
+    if (!this.on('portal') || !rings?.length || !balls) {
+      this._seen = null;
+      return;
+    }
+    const seen = this._seen || (this._seen = new Map());
+    for (const b of balls) {
+      if (!b || b.alive === false) continue;
+      const was = seen.get(b);
+      seen.set(b, { x: b.x, z: b.z });
+      if (!was) continue;
+      const dx = b.x - was.x;
+      const dz = b.z - was.z;
+      if (dx * dx + dz * dz < 9) continue;
+      for (const ring of rings) {
+        const tx = ring.twin.x - ring.x;
+        const tz = ring.twin.z - ring.z;
+        // the jump is the vector between the two rings, and it started at this one
+        if (Math.hypot(dx - tx, dz - tz) < 2.2 && Math.hypot(was.x - ring.x, was.z - ring.z) < ring.radius + 2.2) {
+          this.warp(ring, ring.twin, ink ? ink(b) : INK, Math.atan2(b.vz || 0, b.vx || 0));
+          break;
+        }
+      }
+    }
+  }
+
+  warp(from, to, color = INK, heading = 0) {
+    const a = this.toPx(from.x, from.z);
+    const b = this.toPx(to.x, to.z);
+    const unit = Math.abs(this.toPx(1, 0).x - this.toPx(0, 0).x);
+    const r = (from.radius || 1.3) * unit;
+    this.engine?.hitStop?.(0.07);
+    const ring = (p, frames, opts, col) => {
+      const n = el('i', 'po-ring', this.root);
+      n.style.color = col;
+      n.style.borderWidth = '3px';
+      n.style.left = `${p.x}px`;
+      n.style.top = `${p.y}px`;
+      n.style.width = n.style.height = `${r * 2}px`;
+      this.anim(n, frames, opts);
+      this._gone(n, (opts.duration || 300) + (opts.delay || 0) + 40);
+    };
+    // in: the ring closes on the ball
+    ring(a, [{ transform: 'translate(-50%,-50%) scale(1.5)', opacity: 1 }, { transform: 'translate(-50%,-50%) scale(0.15)', opacity: 1 }], { duration: 170, easing: 'cubic-bezier(0.7, 0, 0.84, 0)' }, MINT);
+    // across: a bolt along the line between the rings
+    const len = Math.hypot(b.x - a.x, b.y - a.y);
+    const bolt = el('i', 'po-bolt', this.root);
+    bolt.style.left = `${a.x}px`;
+    bolt.style.top = `${a.y}px`;
+    bolt.style.width = `${len}px`;
+    bolt.style.transform = `rotate(${Math.atan2(b.y - a.y, b.x - a.x)}rad)`;
+    this.anim(bolt, [{ clipPath: 'inset(-8px 100% -8px 0)', opacity: 1 }, { clipPath: 'inset(-8px 0 -8px 0)', opacity: 1, offset: 0.45 }, { clipPath: 'inset(-8px 0 -8px 100%)', opacity: 0.9 }], { duration: 260, delay: 60, easing: 'linear' });
+    this._gone(bolt, 360);
+    // out: the far ring bursts, in the ball's color, and throws the ball forward
+    for (const [d, to2, col] of [[190, 3, color], [260, 2.1, MINT], [330, 4, color]]) ring(b, [{ transform: 'translate(-50%,-50%) scale(0.3)', opacity: 1 }, { transform: `translate(-50%,-50%) scale(${to2})`, opacity: 0 }], { duration: 520, delay: d, easing: DRAW }, col);
+    const disc = el('i', 'po-disc', this.root);
+    disc.style.left = `${b.x}px`;
+    disc.style.top = `${b.y}px`;
+    disc.style.width = disc.style.height = `${r * 3.4}px`;
+    disc.style.background = `radial-gradient(circle, #fff 0%, ${MINT} 35%, transparent 70%)`;
+    this.anim(disc, [{ transform: 'translate(-50%,-50%) scale(0.3)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1, offset: 0.25 }, { transform: 'translate(-50%,-50%) scale(1.3)', opacity: 0 }], { duration: 380, delay: 180, easing: DRAW });
+    this._gone(disc, 600);
+    const fan = el('i', '', this.root);
+    fan.style.left = `${b.x}px`;
+    fan.style.top = `${b.y}px`;
+    for (let k = -2; k <= 2; k++) {
+      const t = el('i', 'po-tick', fan);
+      t.style.color = k % 2 ? color : '#fff';
+      t.style.height = '3px';
+      t.style.width = `${r * 1.6}px`;
+      const deg = ((heading + k * 0.22) * 180) / Math.PI;
+      this.anim(t, [{ transform: `rotate(${deg}deg) translateX(${r * 0.6}px) scaleX(0.2)`, opacity: 0 }, { transform: `rotate(${deg}deg) translateX(${r * 1.2}px) scaleX(1)`, opacity: 1, offset: 0.4 }, { transform: `rotate(${deg}deg) translateX(${r * 2.6}px) scaleX(0.3)`, opacity: 0 }], { duration: 360, delay: 200, easing: DRAW });
+    }
+    this._gone(fan, 620);
+  }
+
   update(rawDt, state) {
     this._updateRack(rawDt);
     this._updateIdle(rawDt, state);
+    this._updatePortal(state);
   }
 }

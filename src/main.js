@@ -5269,7 +5269,7 @@ stage.addEventListener(
   { passive: false }
 );
 hud.onFreeze = () => tryFreeze();
-hud.onTargetBeaten = (bar) => game.state === 'playing' && !game.headless && !tutorial.running && polish.targetBeaten(bar, hud.tableValue, hud.scoreValue);
+hud.onTargetBeaten = (bar) => game.state === 'playing' && !game.headless && !tutorial.running && polish.targetBeaten(bar, hud.tableValue);
 
 /* ------------------------------------------------------------------ *
  * Resize handling
@@ -6542,7 +6542,7 @@ function frame(now) {
     }
   }
   juice.update(dt, rawDt, { cue: game.phase === 'resolve' && player.alive ? player : null, now: performance.now() / 1000 });
-  polish.update(rawDt, { resting: game.state === 'playing' && game.phase === 'aim' && !game.introUp && !menuOpen && !tutorial.running && !game.practice && input.state !== 'aiming' && !game.bendHold, cue: player });
+  polish.update(rawDt, { resting: game.state === 'playing' && game.phase === 'aim' && !game.introUp && !menuOpen && !tutorial.running && !game.practice && input.state !== 'aiming' && !game.bendHold, cue: player, balls: game.headless ? null : [player, ...game.enemies], rings: rooms.table?.portals?.length ? rooms.table.portalRings : null, ink: (b) => (b === player ? '#22e8ff' : cssInk(inkOf(b))) });
 
   const aiming = input.isAiming && player.state === PLAYER_STATE.AIMING;
   // The boxes cover the bottom of the felt, where the preview draws where a
