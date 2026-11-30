@@ -74,4 +74,11 @@ export const DECISIONS = [
   '| KQ · Recorded sounds | Approved | Round 3 uses recordings for the signature sounds, one clear sound per event. Waiting on the choice of source library. |',
   '| U2b · Banner as a band | Approved | On by default. |',
   '| U2a, U2c · Banner under the target, tag beside the score | Rejected | Deleted. |'
+  ,'',
+  '### Round 3 (out for review)',
+  '',
+  'Review page: https://claude.ai/artifact/AeCN7wAbpk9PEY7CL74vqN (private to the owner).',
+  '',
+  '- **Sound from recordings.** 31 public-domain (CC0) sounds from Freesound, each checked on its own page, trimmed to one clean hit and levelled (`tools/review/samples.json` lists title, author and link; about 540 KB). Three options per event for the strike, ball contact, rail, pocket, a number landing, the lock, the slam, coins, CLEAR!, a mistake, and one or two for a menu tap. Played dry: one sample, no echo. Chosen by name, length and popularity, not by ear. The connected Epidemic Sound catalog was not used: its licence covers a track in a video, not files shipped in a game.',
+  '- **Table 8.** The round 2 layout with a teleport that shows (`portal: \'warp\'` in `src/ui/Polish.js`, off by default): the entry ring closes on the ball, a bolt runs between the rings, the far ring bursts, the table holds 70 ms. Detected from the ball\'s jump between frames; `PhysicsSystem.js` is not edited.'
 ];
