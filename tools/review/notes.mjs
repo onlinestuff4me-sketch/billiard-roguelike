@@ -86,6 +86,8 @@ export const DECISIONS = [
   '',
   'Decided in chat the same day: "I like the full warp option for teleport." Shipped: Table 8\'s round 2 layout with target 500 (robust total 770 × 64.5%), and `portal: \'warp\'` on by default; the burst-only and link versions are deleted.',
   '',
+  'Also decided the same day: Tables 4 and 10 take their targets from the repo tuner\'s robust totals, not the wider search, so the target can be beaten without the 3° trick shot. Table 4: 465 × 50.5% = 225 (was 575). Table 10: 905 × 71.5% = 650 (was 1050).',
+  '',
   '### Round 4 (out for review)',
   '',
   'Review page: https://claude.ai/artifact/K5toPESfWbngAfhG8xLCPS (private to the owner).',

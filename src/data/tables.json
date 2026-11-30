@@ -158,7 +158,7 @@
         }
       ],
       "strokes": 4,
-      "target": 575,
+      "target": 225,
       "shop": [
         "prism",
         "corner-office",
@@ -493,7 +493,7 @@
         }
       ],
       "strokes": 5,
-      "target": 1050,
+      "target": 650,
       "objects": [
         {
           "kind": "shot",
