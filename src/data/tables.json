@@ -31,7 +31,7 @@
         }
       ],
       "strokes": 5,
-      "target": 275,
+      "target": 250,
       "shop": [
         "soft-touch",
         "long-rail",
@@ -69,7 +69,7 @@
         }
       ],
       "strokes": 5,
-      "target": 350,
+      "target": 275,
       "shop": [
         "long-rail",
         "bank-vault",
@@ -158,7 +158,7 @@
         }
       ],
       "strokes": 4,
-      "target": 350,
+      "target": 325,
       "shop": [
         "prism",
         "corner-office",
@@ -203,7 +203,7 @@
         }
       ],
       "strokes": 5,
-      "target": 675,
+      "target": 350,
       "objects": [
         {
           "kind": "double",
@@ -249,7 +249,7 @@
         }
       ],
       "strokes": 5,
-      "target": 475,
+      "target": 375,
       "objects": [
         {
           "kind": "mine",
@@ -305,7 +305,7 @@
         }
       ],
       "strokes": 5,
-      "target": 450,
+      "target": 425,
       "objects": [
         {
           "kind": "freeze",
@@ -361,7 +361,7 @@
         }
       ],
       "strokes": 6,
-      "target": 500,
+      "target": 475,
       "obstacles": [
         {
           "type": "box",
@@ -426,7 +426,7 @@
         }
       ],
       "strokes": 5,
-      "target": 625,
+      "target": 550,
       "obstacles": [
         {
           "type": "circle",
@@ -493,7 +493,7 @@
         }
       ],
       "strokes": 5,
-      "target": 650,
+      "target": 625,
       "objects": [
         {
           "kind": "shot",
@@ -599,7 +599,7 @@
         }
       ],
       "strokes": 4,
-      "target": 1600,
+      "target": 1000,
       "eightLast": true,
       "objects": [
         {

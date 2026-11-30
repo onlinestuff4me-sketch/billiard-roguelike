@@ -813,11 +813,13 @@ average stays above 22 ms for two seconds quality steps down once, never
 back up in a session and never mid-shot: pixel ratio 2 to 1.5, then the bloom
 off. `?fps` shows the readout.
 
-**Targets** (`src/data/tables.json`): each table's target is its measured
-robust total (every shot with 3° to spare) times a margin that starts at 40%
-on Table 1 and rises 3.5 points a table to 82% on Table 13, rounded to 25.
-Re-measure (`tools/tune-tables.mjs`) and re-apply when a layout, shot count
-or scoring rule changes.
+**Targets** (`src/data/tables.json`, smoothed 30 November 2026): a steady
+climb, every table higher than the last, gentle early and steeper late: 250,
+275, 300, 325, 350, 375, 425, 475, 550, 625, 675, 1000, 1475. The check on
+each is its measured robust line (`node tools/tune-tables.mjs --beam=3
+--step=2`): the target must sit under about 80% of it, lower on early tables.
+When a layout, shot count or scoring rule changes, re-measure; if a table can
+no longer reach its place, change the table, not the curve.
 
 ### 8.6 Smaller beats (today's treatment)
 

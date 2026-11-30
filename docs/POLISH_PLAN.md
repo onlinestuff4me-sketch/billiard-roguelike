@@ -405,6 +405,26 @@ Review page: https://claude.ai/artifact/K5toPESfWbngAfhG8xLCPS (private to the o
 
 What came back (30 November 2026): the full-power hold was approved and is on by default; `tools/check-power-hold.mjs` plays eight full-power shots with and without it and every ball ends in the same place. Sound has no verdict yet, with three picks locked and wired into the game from `public/sfx/`: a number landing (the retro coin), the slam (the short chime) and a coin into the wallet (the coin). Every other sound stays synthesized until the remaining picks come in.
 
+### Targets smoothed (30 November 2026)
+
+Decided: every table's target is higher than the one before, Table 1 to 13, in gentle steps early and larger ones late. Robust totals re-measured with `node tools/tune-tables.mjs --beam=3 --step=2` (every shot at least 4° wide at that step). No layout needed changing: every table's robust line clears its place on the curve, at 36% to 78% of the line. The old rule of a fixed share per table no longer sets the numbers; the curve does, with the share as the check.
+
+| Table | Before | After | Robust total | Share |
+|---|---|---|---|---|
+| 1 | 275 | 250 | 700 | 36% |
+| 2 | 350 | 275 | 680 | 40% |
+| 3 | 300 | 300 | 785 | 38% |
+| 4 | 350 | 325 | 650 | 50% |
+| 5 | 675 | 350 | 800 | 44% |
+| 6 | 475 | 375 | 640 | 59% |
+| 7 | 450 | 425 | 740 | 57% |
+| 8 | 500 | 475 | 765 | 62% |
+| 9 | 625 | 550 | 920 | 60% |
+| 10 | 650 | 625 | 905 | 69% |
+| 11 | 675 | 675 | 905 | 75% |
+| 12 | 1600 | 1000 | 2040 | 49% |
+| 13 | 1475 | 1475 | 1880 | 78% |
+
 ## 9. Round 2 (out for review)
 
 What came back from the round 1 decisions for another go. Review page: https://claude.ai/artifact/KgkbF4opgtwMR43egpJgYu (private to the owner).
