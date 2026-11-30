@@ -101,6 +101,20 @@ const CLIPS = {
     await cap.shoot(37, 1);
     return cap.clip(this.file, 4200, { crop: await cropAt(cap, 0, -4, 390, 600) });
   } },
+  // Table 8's proposed layout: the cue ball through the ring to pot the 4 on the far side
+  'portal-burst': { polish: { portal: 'burst' }, async play(cap) {
+    const spec = JSON.parse(readFileSync(new URL('../review/levels2.json', import.meta.url), 'utf8')).tables.find((t) => t.n === 8).proposed.spec;
+    await cap.start(); await cap.ev((s) => window.__run.loadSpec(s, 8), spec); await cap.run(600);
+    await cap.shoot(37, 1);
+    return cap.clip(this.file, 4200, { crop: await cropAt(cap, 0, -4, 390, 600) });
+  } },
+  // Table 8's proposed layout: the cue ball through the ring to pot the 4 on the far side
+  'portal-link': { polish: { portal: 'link' }, async play(cap) {
+    const spec = JSON.parse(readFileSync(new URL('../review/levels2.json', import.meta.url), 'utf8')).tables.find((t) => t.n === 8).proposed.spec;
+    await cap.start(); await cap.ev((s) => window.__run.loadSpec(s, 8), spec); await cap.run(600);
+    await cap.shoot(37, 1);
+    return cap.clip(this.file, 4200, { crop: await cropAt(cap, 0, -4, 390, 600) });
+  } },
   flash: { polish: { flash: 'soft' }, async play(cap) {
     await cap.start(); await cap.load(1); await cap.run(600);
     await cap.shoot(0, 1);

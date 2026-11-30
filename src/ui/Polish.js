@@ -12,7 +12,7 @@
  *   menu      the home screen boots; panels arrive; buttons dip      boot
  *   flash     the full-power strike: light from the ball, no whiteout  soft
  *   target    the score passes the target mid-table                  band
- *   portal    a ball goes through a ring (on trial, off)             warp
+ *   portal    a ball goes through a ring (on trial, off)             warp | burst | link
  *
  * THE PICKS (review rounds 1 and 2), all on by default. Rejected and deleted:
  * the rail light-run, the pocket gulp, and two other places for the target
@@ -29,7 +29,7 @@ export const POLISH_OPTIONS = {
   contact: ['snap'],
   rack: ['rez'],
   idle: ['breathe'],
-  portal: ['warp'],
+  portal: ['warp', 'burst', 'link'],
   target: ['band'],
   menu: ['boot'],
   flash: ['soft']
@@ -457,7 +457,11 @@ export class Polish {
     const b = this.toPx(to.x, to.z);
     const unit = Math.abs(this.toPx(1, 0).x - this.toPx(0, 0).x);
     const r = (from.radius || 1.3) * unit;
-    this.engine?.hitStop?.(0.07);
+    // THREE VERSIONS ON TRIAL: 'warp' is all of it; 'burst' is the exit alone
+    // (flash, rings, the held beat); 'link' is a line between the rings that
+    // lingers, with a small ring at the exit and no hold
+    const style = this.on('portal');
+    if (style !== 'link') this.engine?.hitStop?.(0.07);
     const ring = (p, frames, opts, col) => {
       const n = el('i', 'po-ring', this.root);
       n.style.color = col;
@@ -469,16 +473,26 @@ export class Polish {
       this._gone(n, (opts.duration || 300) + (opts.delay || 0) + 40);
     };
     // in: the ring closes on the ball
-    ring(a, [{ transform: 'translate(-50%,-50%) scale(1.5)', opacity: 1 }, { transform: 'translate(-50%,-50%) scale(0.15)', opacity: 1 }], { duration: 170, easing: 'cubic-bezier(0.7, 0, 0.84, 0)' }, MINT);
+    if (style === 'warp') ring(a, [{ transform: 'translate(-50%,-50%) scale(1.5)', opacity: 1 }, { transform: 'translate(-50%,-50%) scale(0.15)', opacity: 1 }], { duration: 170, easing: 'cubic-bezier(0.7, 0, 0.84, 0)' }, MINT);
     // across: a bolt along the line between the rings
-    const len = Math.hypot(b.x - a.x, b.y - a.y);
-    const bolt = el('i', 'po-bolt', this.root);
-    bolt.style.left = `${a.x}px`;
-    bolt.style.top = `${a.y}px`;
-    bolt.style.width = `${len}px`;
-    bolt.style.transform = `rotate(${Math.atan2(b.y - a.y, b.x - a.x)}rad)`;
-    this.anim(bolt, [{ clipPath: 'inset(-8px 100% -8px 0)', opacity: 1 }, { clipPath: 'inset(-8px 0 -8px 0)', opacity: 1, offset: 0.45 }, { clipPath: 'inset(-8px 0 -8px 100%)', opacity: 0.9 }], { duration: 260, delay: 60, easing: 'linear' });
-    this._gone(bolt, 360);
+    if (style !== 'burst') {
+      const len = Math.hypot(b.x - a.x, b.y - a.y);
+      const bolt = el('i', 'po-bolt', this.root);
+      bolt.style.left = `${a.x}px`;
+      bolt.style.top = `${a.y}px`;
+      bolt.style.width = `${len}px`;
+      bolt.style.transform = `rotate(${Math.atan2(b.y - a.y, b.x - a.x)}rad)`;
+      if (style === 'link') {
+        // drawn on, held, then faded: the two rings read as one door
+        this.anim(bolt, [{ clipPath: 'inset(-8px 100% -8px 0)', opacity: 1 }, { clipPath: 'inset(-8px 0 -8px 0)', opacity: 1, offset: 0.25 }, { clipPath: 'inset(-8px 0 -8px 0)', opacity: 1, offset: 0.7 }, { clipPath: 'inset(-8px 0 -8px 0)', opacity: 0 }], { duration: 760, easing: 'linear' });
+        this._gone(bolt, 800);
+        ring(b, [{ transform: 'translate(-50%,-50%) scale(0.4)', opacity: 1 }, { transform: 'translate(-50%,-50%) scale(1.8)', opacity: 0 }], { duration: 420, delay: 150, easing: DRAW }, MINT);
+        ring(a, [{ transform: 'translate(-50%,-50%) scale(0.4)', opacity: 1 }, { transform: 'translate(-50%,-50%) scale(1.8)', opacity: 0 }], { duration: 420, easing: DRAW }, MINT);
+        return;
+      }
+      this.anim(bolt, [{ clipPath: 'inset(-8px 100% -8px 0)', opacity: 1 }, { clipPath: 'inset(-8px 0 -8px 0)', opacity: 1, offset: 0.45 }, { clipPath: 'inset(-8px 0 -8px 100%)', opacity: 0.9 }], { duration: 260, delay: 60, easing: 'linear' });
+      this._gone(bolt, 360);
+    }
     // out: the far ring bursts, in the ball's color, and throws the ball forward
     for (const [d, to2, col] of [[190, 3, color], [260, 2.1, MINT], [330, 4, color]]) ring(b, [{ transform: 'translate(-50%,-50%) scale(0.3)', opacity: 1 }, { transform: `translate(-50%,-50%) scale(${to2})`, opacity: 0 }], { duration: 520, delay: d, easing: DRAW }, col);
     const disc = el('i', 'po-disc', this.root);
