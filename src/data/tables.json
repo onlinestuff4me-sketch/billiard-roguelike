@@ -17,7 +17,7 @@
         {
           "number": 1,
           "x": 5.8,
-          "z": 3.0
+          "z": 3
         },
         {
           "number": 2,
@@ -27,11 +27,11 @@
         {
           "number": 8,
           "x": -5.8,
-          "z": 3.0
+          "z": 3
         }
       ],
       "strokes": 5,
-      "target": 200,
+      "target": 275,
       "shop": [
         "soft-touch",
         "long-rail",
@@ -55,7 +55,7 @@
         {
           "number": 1,
           "x": -5.8,
-          "z": 3.0
+          "z": 3
         },
         {
           "number": 2,
@@ -69,7 +69,7 @@
         }
       ],
       "strokes": 5,
-      "target": 250,
+      "target": 350,
       "shop": [
         "long-rail",
         "bank-vault",
@@ -107,7 +107,7 @@
         }
       ],
       "strokes": 5,
-      "target": 300,
+      "target": 250,
       "obstacles": [
         {
           "type": "box",
@@ -153,12 +153,12 @@
         },
         {
           "number": 8,
-          "x": -6.0,
+          "x": -6,
           "z": -12.6
         }
       ],
       "strokes": 4,
-      "target": 350,
+      "target": 275,
       "shop": [
         "prism",
         "corner-office",
@@ -198,17 +198,17 @@
         },
         {
           "number": 8,
-          "x": 6.0,
+          "x": 6,
           "z": -12.6
         }
       ],
       "strokes": 5,
-      "target": 400,
+      "target": 675,
       "objects": [
         {
           "kind": "double",
-          "x": 0.0,
-          "z": 3.0
+          "x": 0,
+          "z": 3
         }
       ]
     },
@@ -244,27 +244,27 @@
         },
         {
           "number": 8,
-          "x": 6.0,
+          "x": 6,
           "z": -12.6
         }
       ],
       "strokes": 5,
-      "target": 450,
+      "target": 575,
       "objects": [
         {
           "kind": "mine",
-          "x": 3.0,
+          "x": 3,
           "z": 4.2
         },
         {
           "kind": "mine",
           "x": -2.8,
-          "z": -4.0
+          "z": -4
         },
         {
           "kind": "double",
           "x": -3.4,
-          "z": 4.0
+          "z": 4
         }
       ]
     },
@@ -295,7 +295,7 @@
         },
         {
           "number": 3,
-          "x": 6.0,
+          "x": 6,
           "z": -12.6
         },
         {
@@ -305,17 +305,17 @@
         }
       ],
       "strokes": 5,
-      "target": 450,
+      "target": 800,
       "objects": [
         {
           "kind": "freeze",
-          "x": -3.0,
+          "x": -3,
           "z": 4.2
         },
         {
           "kind": "mine",
-          "x": 0.0,
-          "z": -6.0
+          "x": 0,
+          "z": -6
         }
       ]
     },
@@ -342,26 +342,26 @@
         {
           "number": 2,
           "x": -4.5,
-          "z": -1.0
+          "z": -1
         },
         {
           "number": 3,
-          "x": -6.0,
-          "z": -8.0
+          "x": -6,
+          "z": -8
         },
         {
           "number": 4,
-          "x": 6.0,
+          "x": 6,
           "z": -12.6
         },
         {
           "number": 8,
-          "x": 0.0,
-          "z": -9.0
+          "x": 0,
+          "z": -9
         }
       ],
       "strokes": 6,
-      "target": 500,
+      "target": 725,
       "obstacles": [
         {
           "type": "box",
@@ -408,23 +408,23 @@
       "rack": [
         {
           "number": 1,
-          "x": -3.0,
-          "z": 1.0
+          "x": -3,
+          "z": 1
         },
         {
           "number": 2,
           "x": 3.4,
-          "z": -4.0
+          "z": -4
         },
         {
           "number": 3,
           "x": -3.4,
-          "z": -9.0
+          "z": -9
         },
         {
           "number": 4,
-          "x": 5.0,
-          "z": -11.0
+          "x": 5,
+          "z": -11
         },
         {
           "number": 8,
@@ -433,7 +433,7 @@
         }
       ],
       "strokes": 5,
-      "target": 500,
+      "target": 625,
       "obstacles": [
         {
           "type": "circle",
@@ -475,23 +475,23 @@
       "rack": [
         {
           "number": 1,
-          "x": -3.0,
-          "z": 1.0
+          "x": -3,
+          "z": 1
         },
         {
           "number": 2,
           "x": 3.4,
-          "z": -4.0
+          "z": -4
         },
         {
           "number": 3,
           "x": -3.4,
-          "z": -9.0
+          "z": -9
         },
         {
           "number": 4,
-          "x": 5.0,
-          "z": -11.0
+          "x": 5,
+          "z": -11
         },
         {
           "number": 8,
@@ -500,7 +500,7 @@
         }
       ],
       "strokes": 5,
-      "target": 500,
+      "target": 925,
       "objects": [
         {
           "kind": "shot",
@@ -523,23 +523,23 @@
       "rack": [
         {
           "number": 1,
-          "x": -5.0,
-          "z": 2.0
+          "x": -5,
+          "z": 2
         },
         {
           "number": 2,
-          "x": 3.0,
-          "z": -5.0
+          "x": 3,
+          "z": -5
         },
         {
           "number": 3,
-          "x": -4.0,
+          "x": -4,
           "z": -9.5
         },
         {
           "number": 4,
-          "x": 2.0,
-          "z": -12.0
+          "x": 2,
+          "z": -12
         },
         {
           "number": 8,
@@ -548,7 +548,7 @@
         }
       ],
       "strokes": 5,
-      "target": 550,
+      "target": 675,
       "eightLast": true,
       "objects": [
         {
@@ -566,44 +566,44 @@
         "sub": "You'll need 2-in-1, and sink 8 last."
       },
       "spawn": {
-        "x": 0,
+        "x": 6.5,
         "z": 11
       },
       "rack": [
         {
           "number": 1,
-          "x": -4.2,
-          "z": 0.7
+          "x": 7.45,
+          "z": 13.53
         },
         {
           "number": 2,
-          "x": -6.2,
-          "z": 0.7
+          "x": 5.98,
+          "z": 12.98
         },
         {
           "number": 3,
-          "x": 4.2,
-          "z": 0.7
+          "x": -6,
+          "z": 2
         },
         {
           "number": 4,
-          "x": 6.2,
-          "z": 0.7
+          "x": -5.5,
+          "z": -12
         },
         {
           "number": 8,
-          "x": 0.0,
-          "z": -12.6
+          "x": 5.5,
+          "z": -11.5
         }
       ],
       "strokes": 4,
-      "target": 600,
+      "target": 1600,
       "eightLast": true,
       "objects": [
         {
           "kind": "double",
-          "x": 0.0,
-          "z": -4.0
+          "x": 7,
+          "z": 9.9
         }
       ]
     },
@@ -632,16 +632,16 @@
         {
           "number": 3,
           "x": 3.5,
-          "z": -6.0
+          "z": -6
         },
         {
           "number": 4,
-          "x": -4.0,
+          "x": -4,
           "z": -8.5
         },
         {
           "number": 5,
-          "x": 5.0,
+          "x": 5,
           "z": -11.5
         },
         {
@@ -651,7 +651,7 @@
         }
       ],
       "strokes": 7,
-      "target": 625,
+      "target": 1475,
       "eightLast": true,
       "obstacles": [
         {
@@ -665,7 +665,7 @@
       "objects": [
         {
           "kind": "double",
-          "x": -3.0,
+          "x": -3,
           "z": 3.2
         },
         {

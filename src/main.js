@@ -155,6 +155,16 @@ function bloomAllowed() {
 
 let composer = null;
 
+/**
+ * ADAPTIVE QUALITY (polish plan F2; RENDER.adaptive). `tier` 0 is everything
+ * on, 1 is the lower pixel ratio, 2 is that with the bloom off. `ms` is the
+ * rolling average of real frame time. Automated browsers (the tools, the
+ * captures) never adapt, so what they measure and record stays the full look;
+ * `?adapt` in the address turns it on there too, and `?fps` shows the readout.
+ */
+const quality = { tier: 0, ms: 1000 / 60, over: 0, auto: typeof navigator !== 'undefined' && (!navigator.webdriver || /[?&]adapt\b/.test(location.search)) };
+if (typeof window !== 'undefined') window.__quality = quality;
+
 function buildComposer(width, height) {
   if (!bloomAllowed()) return;
   // THE COMPOSER GETS AN EXPLICITLY LINEAR TARGET.
@@ -953,7 +963,7 @@ const fx = createFX();
 const hud = new HUD(uiLayer, { camera, stage });
 /** The big-moment layer: bursts, beams, camera moves, slams (src/ui/Juice.js). */
 const juice = new Juice({ layer: uiLayer, camera, engine, fx, scene, arena: ARENA, reducedMotion });
-/** The polish plan's prototypes (docs/POLISH_PLAN.md): each off until approved. */
+/** The polish plan's effects (docs/POLISH_PLAN.md): the review's picks on, trials off. */
 const polish = new Polish({ layer: uiLayer, toPx: (x, z) => juice.toPx(x, z), arena: ARENA, engine, audio, reducedMotion });
 juice.polish = polish;
 const cssInk = (n) => `#${(n >>> 0).toString(16).padStart(6, '0').slice(-6)}`;
@@ -2045,7 +2055,6 @@ game.on = {
    */
   wallSplat({ enemy, x, z, speed, kind }) {
     noteObjectRail(enemy, x, z, kind);
-    if (kind === 'rail' && !game.headless) polish.rail({ x, z, ...railNormal(x, z), speed });
     audio.wallSplat();
     engine.hitStop(TIME.hitStop);
     engine.shake(speed * 1.4);
@@ -2062,7 +2071,6 @@ game.on = {
   enemyRebound({ enemy, x, z, speed, kind }) {
     noteObjectRail(enemy, x, z, kind);
     if (speed < 6) return;
-    if (kind === 'rail' && !game.headless) polish.rail({ x, z, ...railNormal(x, z), speed });
     fx.burst(x, z, 3, ENEMY_COLOR[enemy.type], speed * 0.25, 0.6);
   },
 
@@ -2136,7 +2144,6 @@ game.on = {
       const last = game.midStroke && rules.filled;
       juice.beam({ x: pocket.x, z: pocket.z, kind: last ? 'last' : rules.mult > 1 ? 'mult' : 'pot' });
       if (last) juice.followLast({ x: pocket.x, z: pocket.z });
-      polish.pocket({ x: pocket.x, z: pocket.z, radius: pocket.radius, color: cssInk(inkOf(ball)), last });
     }
 
     engine.zoomPunch();
@@ -2298,7 +2305,6 @@ game.on = {
       fx.shockwave(x, z, PALETTE.lip, 2.6, 0.3);
     } else {
       fx.burst(x, z, 5, PALETTE.railGlow, speed * 0.3, 0.6);
-      if (!game.headless && speed > 4) polish.rail({ x, z, nx: event.nx, nz: event.nz, speed, pays: speed > RULES.creepSpeed - 1 && !tutorial.running });
     }
 
     boons.onRebound(event);
@@ -5263,7 +5269,7 @@ stage.addEventListener(
   { passive: false }
 );
 hud.onFreeze = () => tryFreeze();
-hud.onTargetBeaten = (bar) => game.state === 'playing' && !game.headless && !tutorial.running && polish.targetBeaten(bar);
+hud.onTargetBeaten = (bar) => game.state === 'playing' && !game.headless && !tutorial.running && polish.targetBeaten(bar, hud.tableValue);
 
 /* ------------------------------------------------------------------ *
  * Resize handling
@@ -5432,7 +5438,7 @@ function measurePlayBands() {
 function resize() {
   const { width, height } = layoutStage();
   measurePlayBands();
-  const pr = Math.min(window.devicePixelRatio || 1, RENDER.maxPixelRatio);
+  const pr = Math.min(window.devicePixelRatio || 1, quality.tier >= 1 ? RENDER.adaptive.lowPixelRatio : RENDER.maxPixelRatio);
   renderer.setPixelRatio(pr);
   renderer.setSize(width, height, false);
   if (composer) {
@@ -6462,10 +6468,43 @@ function endStroke() {
 
 let last = performance.now();
 
+/** The frame-time probe, and the one-way step down when frames run long. */
+let fpsBox = null;
+let fpsT = 0;
+function probeFrame(rawFrame) {
+  // a tab coming back, or a stall, is not the GPU's steady state
+  if (document.hidden || rawFrame <= 0 || rawFrame > 0.25) return;
+  quality.ms += (rawFrame * 1000 - quality.ms) * 0.05;
+  if (/[?&]fps\b/.test(location.search)) {
+    fpsT += rawFrame;
+    if (fpsT > 0.5) {
+      fpsT = 0;
+      if (!fpsBox) {
+        fpsBox = document.createElement('div');
+        fpsBox.style.cssText = 'position:fixed;left:6px;bottom:6px;z-index:99;font:600 11px Oxanium,monospace;color:#7fa3b8;background:rgba(2,5,11,.7);padding:3px 6px;pointer-events:none';
+        document.body.appendChild(fpsBox);
+      }
+      fpsBox.textContent = `${Math.round(1000 / quality.ms)} fps · ${quality.ms.toFixed(1)} ms · q${quality.tier}`;
+    }
+  }
+  if (!quality.auto || quality.tier >= 2 || game.headless) return;
+  const A = RENDER.adaptive;
+  quality.over = quality.ms > A.frameMs ? quality.over + rawFrame : Math.max(0, quality.over - rawFrame * 2);
+  // never mid-shot: the resize is a hitch of its own
+  if (quality.over < A.seconds || game.midStroke) return;
+  // on a 1x screen the pixel ratio has nothing to give: go straight to the bloom
+  quality.tier = quality.tier === 0 && (window.devicePixelRatio || 1) > A.lowPixelRatio ? 1 : 2;
+  quality.over = 0;
+  quality.ms = 1000 / 60;
+  resize();
+  analytics.ui('quality', { tier: quality.tier });
+}
+
 function frame(now) {
   requestAnimationFrame(frame);
   const rawFrame = (now - last) / 1000;
   last = now;
+  probeFrame(rawFrame);
 
   // THE LAST BALL IS DOWN: only the cue ball rolls on, so the table runs at
   // 8x to its stop (Engine.rush; it was 3x, and the wait between the boxes
@@ -6688,7 +6727,7 @@ function frame(now) {
   //
   // So the numeral stops being part of the lit scene. It is drawn in a second
   // pass, straight onto the composited image, where nothing can bleed into it.
-  if (composer) {
+  if (composer && quality.tier < 2) {
     camera.layers.disable(LAYER.overlay);
     composer.render();
     camera.layers.set(LAYER.overlay);

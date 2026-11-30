@@ -1,27 +1,30 @@
 /**
- * Polish.js — the polish plan's prototypes (docs/POLISH_PLAN.md), each behind
- * a switch in the manner of Juice.js and OFF until it is approved in review.
+ * Polish.js — the polish plan's effects (docs/POLISH_PLAN.md), each behind a
+ * switch in the manner of Juice.js.
  *
- * Chosen in `lightline-polish-v1` (localStorage, a {key: version} map), or
- * from the console / a capture with `window.__polish(key, version)`.
+ * Chosen in `lightline-polish-v1` (localStorage, a {key: version} map; 'off'
+ * turns one off), or from the console / a capture with
+ * `window.__polish(key, version)`.
  *
- *   rail      a rail hit: light runs along the cushion             run
- *   pocket    a ball drops: the mouth gulps it                     gulp
- *   contact   cue ball meets a ball: a snap of sparks, a held beat snap
- *   rack      a table opens: the balls rez in, by number           rez
- *   idle      nothing happening: the table stays alive             breathe
- *   target    the score passes the target mid-table                beat
- *   menu      the home screen boots; panels arrive; buttons dip    boot
+ *   contact   cue ball meets a ball: a snap of sparks, a held beat   snap
+ *   rack      a table opens: the balls rez in, by number             rez
+ *   idle      nothing happening: the table stays alive               breathe
+ *   menu      the home screen boots; panels arrive; buttons dip      boot
  *   flash     the full-power strike: light from the ball, no whiteout  soft
+ *   target    the score passes the target mid-table (on trial)       beat
+ *
+ * THE PICKS (review round 1), now the defaults: contact, rack, idle, menu
+ * and flash are on. Rejected and deleted: the rail light-run and the pocket
+ * gulp. Target is still on trial (its banner must not cover the target),
+ * so it stays off.
  *
  * Everything here is presentation. Nothing changes a shot, the aim preview or
- * the score. DOM effects run on WAAPI (so a capture can step them).
+ * the score (the contact's held beat is a hit-stop: time, not physics). DOM
+ * effects run on WAAPI (so a capture can step them).
  */
 
 const KEY = 'lightline-polish-v1';
 export const POLISH_OPTIONS = {
-  rail: ['run'],
-  pocket: ['gulp'],
   contact: ['snap'],
   rack: ['rez'],
   idle: ['breathe'],
@@ -29,32 +32,25 @@ export const POLISH_OPTIONS = {
   menu: ['boot'],
   flash: ['soft']
 };
-/** Nothing is on until the review approves it. */
+/** The review's picks are on; what is still on trial is off. */
 export const POLISH_DEFAULTS = {
-  rail: 'off',
-  pocket: 'off',
-  contact: 'off',
-  rack: 'off',
-  idle: 'off',
+  contact: 'snap',
+  rack: 'rez',
+  idle: 'breathe',
   target: 'off',
-  menu: 'off',
-  flash: 'off'
+  menu: 'boot',
+  flash: 'soft'
 };
 
 const CYAN = '#22e8ff';
-const ORANGE = '#ff8a1e';
-const HOT = '#ffc266';
 const LIT = '#3a87a8';
 const INK = '#e9f8ff';
 const DRAW = 'cubic-bezier(0.16, 1, 0.3, 1)';
 const POP = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
-const SLAM = 'cubic-bezier(0.7, 0, 0.84, 0)';
 
 const CSS = `
 .polish { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 6; }
 .polish i, .polish b { position: absolute; display: block; pointer-events: none; }
-.po-rail { height: 4px; margin-top: -2px; transform-origin: 50% 50%; border-radius: 0; mix-blend-mode: screen; }
-.po-rail.v { width: 4px; height: auto; margin-top: 0; margin-left: -2px; }
 .po-ring { border-radius: 50%; border: 2px solid currentColor; box-shadow: 0 0 10px currentColor, inset 0 0 8px currentColor; transform: translate(-50%, -50%); mix-blend-mode: screen; }
 .po-disc { border-radius: 50%; transform: translate(-50%, -50%); mix-blend-mode: screen; }
 .po-tick { height: 2px; margin-top: -1px; transform-origin: 0 50%; background: currentColor; box-shadow: 0 0 6px currentColor; mix-blend-mode: screen; }
@@ -105,7 +101,7 @@ export class Polish {
     } catch {
       saved = {};
     }
-    for (const [k, opts] of Object.entries(POLISH_OPTIONS)) this.settings[k] = opts.includes(saved[k]) ? saved[k] : POLISH_DEFAULTS[k];
+    for (const [k, opts] of Object.entries(POLISH_OPTIONS)) this.settings[k] = saved[k] === 'off' || opts.includes(saved[k]) ? saved[k] : POLISH_DEFAULTS[k];
   }
 
   /** Which version of `key` is on, or null when it is off. */
@@ -132,111 +128,6 @@ export class Polish {
 
   _gone(node, ms) {
     setTimeout(() => node.remove(), ms);
-  }
-
-  /* ---------------------------------------------------------------- *
-   * RAIL: the cushion flashes where it was hit, then light runs along it
-   * both ways (bible §11: "the rail flashes, then a mult light runs along
-   * it"). Orange for the cue ball, whose rails feed Mult; structure light
-   * for any other ball.
-   * ---------------------------------------------------------------- */
-  rail({ x, z, nx = 0, nz = 0, speed = 12, pays = false }) {
-    if (!this.on('rail')) return;
-    const hw = this.arena.width / 2;
-    const hh = this.arena.height / 2;
-    const vertical = Math.abs(nx) > Math.abs(nz);
-    // snap to the cushion's face
-    const rx = vertical ? (x > 0 ? hw : -hw) : x;
-    const rz = vertical ? z : z > 0 ? hh : -hh;
-    // only a real rail: a bumper or a wall block in the middle has no cushion to run along
-    if (vertical ? Math.abs(Math.abs(x) - hw) > 1.2 : Math.abs(Math.abs(z) - hh) > 1.2) return;
-    const p = this.toPx(rx, rz);
-    const k = Math.min(1, Math.max(0.3, speed / 30));
-    const unit = Math.abs(this.toPx(1, 0).x - this.toPx(0, 0).x);
-    const reach = unit * (5 + 11 * k);
-    const color = pays ? ORANGE : LIT;
-    const hot = pays ? HOT : INK;
-    const ms = 420 + 380 * k;
-    for (const dir of [-1, 1]) {
-      const bar = el('i', `po-rail${vertical ? ' v' : ''}`, this.root);
-      // bright at the running head, fading back to where it was hit
-      bar.style.background = `linear-gradient(${vertical ? (dir > 0 ? 0 : 180) : dir > 0 ? 270 : 90}deg, #fff, ${hot} 12%, ${color} 40%, transparent)`;
-      bar.style.boxShadow = `0 0 14px 1px ${color}`;
-      const grow = [{ transform: vertical ? 'scaleY(0.03)' : 'scaleX(0.03)', opacity: 1 }, { transform: vertical ? 'scaleY(1)' : 'scaleX(1)', opacity: 1, offset: 0.55 }, { transform: vertical ? 'scaleY(1)' : 'scaleX(1)', opacity: 0 }];
-      if (vertical) {
-        bar.style.left = `${p.x}px`;
-        bar.style.height = `${reach}px`;
-        bar.style.top = `${dir > 0 ? p.y : p.y - reach}px`;
-        bar.style.transformOrigin = dir > 0 ? '50% 0' : '50% 100%';
-      } else {
-        bar.style.top = `${p.y}px`;
-        bar.style.width = `${reach}px`;
-        bar.style.left = `${dir > 0 ? p.x : p.x - reach}px`;
-        bar.style.transformOrigin = dir > 0 ? '0 50%' : '100% 50%';
-      }
-      this.anim(bar, grow, { duration: ms, easing: DRAW });
-      this._gone(bar, ms + 60);
-    }
-    // the flash at the point of contact
-    const dot = el('i', 'po-disc', this.root);
-    dot.style.left = `${p.x}px`;
-    dot.style.top = `${p.y}px`;
-    dot.style.width = dot.style.height = `${unit * (2 + 2 * k)}px`;
-    dot.style.background = `radial-gradient(circle, #fff 0%, ${color} 40%, transparent 70%)`;
-    this.anim(dot, [{ transform: 'translate(-50%,-50%) scale(0.4)', opacity: 1 }, { transform: 'translate(-50%,-50%) scale(1.5)', opacity: 0 }], { duration: 260, easing: DRAW });
-    this._gone(dot, 300);
-  }
-
-  /* ---------------------------------------------------------------- *
-   * POCKET: the mouth gulps. A ring in the ball's ink closes on the
-   * pocket as the ball falls, the mouth flashes, a ring goes out, and
-   * ticks of light chase round the lip.
-   * ---------------------------------------------------------------- */
-  pocket({ x, z, radius = 1.2, color = INK, last = false }) {
-    if (!this.on('pocket')) return;
-    const p = this.toPx(x, z);
-    const unit = Math.abs(this.toPx(1, 0).x - this.toPx(0, 0).x);
-    const r = radius * unit;
-    const mk = (cls) => {
-      const n = el('i', cls, this.root);
-      n.style.left = `${p.x}px`;
-      n.style.top = `${p.y}px`;
-      n.style.color = color;
-      return n;
-    };
-    // 1. the gulp: a ring closing on the mouth
-    const inn = mk('po-ring');
-    inn.style.width = inn.style.height = `${r * 2}px`;
-    inn.style.borderWidth = '3px';
-    this.anim(inn, [{ transform: 'translate(-50%,-50%) scale(4.2)', opacity: 0 }, { opacity: 1, offset: 0.35 }, { transform: 'translate(-50%,-50%) scale(0.6)', opacity: 1 }], { duration: 240, easing: SLAM });
-    this._gone(inn, 250);
-    // 2. the mouth flashes
-    const disc = mk('po-disc');
-    disc.style.width = disc.style.height = `${r * 4.4}px`;
-    disc.style.background = `radial-gradient(circle, #fff 0%, ${color} 30%, transparent 68%)`;
-    this.anim(disc, [{ transform: 'translate(-50%,-50%) scale(0.3)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1, offset: 0.2 }, { transform: 'translate(-50%,-50%) scale(1.3)', opacity: 0 }], { duration: 420, delay: 220, easing: DRAW });
-    this._gone(disc, 700);
-    // 3. two rings go out
-    for (const [d, to] of [[230, last ? 5.5 : 3.8], [330, last ? 4 : 2.6]]) {
-      const out = mk('po-ring');
-      out.style.width = out.style.height = `${r * 2}px`;
-      this.anim(out, [{ transform: 'translate(-50%,-50%) scale(0.7)', opacity: 1 }, { transform: `translate(-50%,-50%) scale(${to})`, opacity: 0 }], { duration: last ? 800 : 560, delay: d, easing: DRAW });
-      this._gone(out, 1200);
-    }
-    // 4. ticks chase round the lip
-    const n = last ? 12 : 8;
-    const spin = el('i', '', this.root);
-    spin.style.left = `${p.x}px`;
-    spin.style.top = `${p.y}px`;
-    for (let i = 0; i < n; i++) {
-      const t = el('i', 'po-tick', spin);
-      t.style.color = i % 2 ? color : '#fff';
-      t.style.width = `${r * 0.8}px`;
-      t.style.height = '3px';
-      t.style.transform = `rotate(${(i / n) * 360}deg) translateX(${r * 1.25}px)`;
-    }
-    this.anim(spin, [{ transform: 'rotate(0deg) scale(0.8)', opacity: 0 }, { opacity: 1, offset: 0.15 }, { transform: 'rotate(200deg) scale(1.7)', opacity: 0 }], { duration: 760, delay: 220, easing: DRAW });
-    this._gone(spin, 1000);
   }
 
   /* ---------------------------------------------------------------- *
@@ -334,7 +225,6 @@ export class Polish {
     ring.style.width = ring.style.height = '22px';
     this.anim(ring, [{ transform: 'translate(-50%,-50%) scale(2.4)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(0.9)', opacity: 1, offset: 0.6 }, { transform: 'translate(-50%,-50%) scale(1.5)', opacity: 0 }], { duration: 340, delay: 60, easing: DRAW });
     this._gone(ring, 420);
-    this.audio?.rezTick?.(index);
   }
 
   /* ---------------------------------------------------------------- *
@@ -425,12 +315,19 @@ export class Polish {
    * changes without being shown to change. The bar takes a sweep of white,
    * a ring leaves the tick, and a TARGET BEATEN chip pops under it.
    * ---------------------------------------------------------------- */
-  targetBeaten(bar) {
+  targetBeaten(bar, label) {
     if (!this.on('target') || !bar) return;
     const host = this.layer.getBoundingClientRect();
     const r = bar.getBoundingClientRect();
     const x = r.left - host.left;
     const y = r.top - host.top;
+    // THE BANNER NEVER COVERS THE TARGET (review round 1): it sits under the
+    // TARGET line, and under an achievement plate if one is showing there
+    let under = (label?.getBoundingClientRect().bottom ?? r.bottom) - host.top;
+    for (const plate of this.layer.querySelectorAll('.ach-toast')) {
+      const pr = plate.getBoundingClientRect();
+      if (pr.height > 0 && pr.top - host.top < under + 40) under = Math.max(under, pr.bottom - host.top);
+    }
     const sweep = el('i', 'po-sweep', this.root);
     sweep.style.left = `${x}px`;
     sweep.style.top = `${y - 3}px`;
@@ -448,10 +345,8 @@ export class Polish {
     const chip = el('b', 'po-chip', this.root);
     chip.textContent = 'Target beaten';
     chip.style.left = `${x + r.width / 2}px`;
-    // on the TARGET line itself, inside the top band: clear of the achievement plate under it
-    chip.style.top = `${y + r.height + 2}px`;
+    chip.style.top = `${under + 8}px`;
     this.anim(chip, [{ transform: 'translate(-50%, -8px) scale(0.6)', opacity: 0 }, { transform: 'translate(-50%, 0) scale(1)', opacity: 1 }], { duration: 300, delay: 240, easing: POP }).then(() => this.anim(chip, [{ transform: 'translate(-50%, 0) scale(1)', opacity: 1 }, { transform: 'translate(-50%, -6px) scale(0.96)', opacity: 0 }], { duration: 220, delay: 1100, easing: 'ease-in' }).then(() => chip.remove()));
-    setTimeout(() => this.audio?.targetBeaten?.(), 240);
   }
 
   /* ---------------------------------------------------------------- *
@@ -495,7 +390,6 @@ export class Polish {
         const b = e.target?.closest?.('button, .tp-row.open, .mode-card');
         if (!b || b.disabled) return;
         this.anim(b, [{ transform: 'scale(1)', filter: 'brightness(1)' }, { transform: 'scale(0.955)', filter: 'brightness(1.9)', offset: 0.25 }, { transform: 'scale(1)', filter: 'brightness(1)' }], { duration: 220, easing: DRAW, fill: 'none' });
-        this.audio?.uiTick?.();
       },
       true
     );

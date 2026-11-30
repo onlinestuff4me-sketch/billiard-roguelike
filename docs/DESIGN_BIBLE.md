@@ -738,16 +738,55 @@ the same fixed steps, so a late scratch is still a scratch; only the wait is
 shorter. The Follow-the-last-ball camera leans toward the pocket and comes
 home rather than holding there.
 
-### 8.5e Polish prototypes (on trial, the polish plan)
+### 8.5e The polish plan's picks (review round 1)
 
-Eight prototypes from `docs/POLISH_PLAN.md`, switchable in `src/ui/Polish.js`
-(`lightline-polish-v1`, or `window.__polish(key, version)`), **all off until
-approved in review**: `rail` (light runs along a cushion), `pocket` (the
-mouth gulps the ball), `contact` (sparks and a held beat), `rack` (balls rez
-in by number), `idle` (the resting table stays alive), `target` (passing the
-target is shown), `menu` (the home screen boots, panels arrive, buttons
-dip), `flash` (the full-power strike lights from the ball). Presentation
-only: none changes a shot, the aim or the score.
+From `docs/POLISH_PLAN.md`, switchable in `src/ui/Polish.js`
+(`lightline-polish-v1`, or `window.__polish(key, version)`; `off` turns one
+off). Presentation only: none changes a shot, the aim or the score.
+
+**Picked, now the defaults:**
+
+- **The rack rezzes in** (`rack`): before a table's card, each ball drops in
+  on a short beam, lowest number first, a ring closing on its spot. The balls
+  are on the table for the physics and the aim line from the first frame.
+- **The resting table stays alive** (`idle`): after two seconds of rest, and
+  every 4.6 s after, the cue ball lets go of two slow rings and a pair of
+  glints lap the rails from the bottom to the top. It stops when a thumb goes
+  down. (The stick and the aim lines still do not show at rest.)
+- **Full power lights from the ball** (`flash`): the strike's flash is a
+  burst off the cue ball, and the screen-wide flash drops to under a third.
+  This replaces the full-screen flash picked in juice round 1, which stacked
+  with the FULL POWER slam's into a white screen.
+- **Contact has weight** (`contact`): a fan of sparks across the line of the
+  hit, a ring off the struck ball in its ink, and on a firm hit a 20 to 60 ms
+  hit-stop (time only; the physics takes the same steps).
+- **Menus move** (`menu`): the title flickers on left to right and a line
+  draws under it, a panel's rows arrive one after another, and every button
+  dips and flashes under the thumb.
+
+**Rejected, and deleted:** light running along a rail on a hit; the pocket
+"gulp" (a ring closing on the mouth, ticks round the lip).
+
+**Still on trial (off):** `target`, a TARGET BEATEN banner when the score
+passes the target mid-table. Liked as a moment; **the banner must never cover
+the target**, so it now sits under the TARGET line (and under an achievement
+plate if one is showing).
+
+**Sound:** the first sound pass (dry clicks, thumps, a new mix bus) was
+rejected whole in the same review: "these sound AI-made. We need sounds that
+are like casino slot machine sounds, highly energetic and techno." §9 stays
+as built until a pass in that direction is picked.
+
+**Phones** (`RENDER.adaptive`): frame time is measured, and when its rolling
+average stays above 22 ms for two seconds quality steps down once, never
+back up in a session and never mid-shot: pixel ratio 2 to 1.5, then the bloom
+off. `?fps` shows the readout.
+
+**Targets** (`src/data/tables.json`): each table's target is its measured
+robust total (every shot with 3° to spare) times a margin that starts at 40%
+on Table 1 and rises 3.5 points a table to 82% on Table 13, rounded to 25.
+Re-measure (`tools/tune-tables.mjs`) and re-apply when a layout, shot count
+or scoring rule changes.
 
 ### 8.6 Smaller beats (today's treatment)
 
@@ -802,8 +841,8 @@ The Tron pass closed the felt, the color of you, the type and the grid.
 | Area | Bible | Build today |
 | --- | --- | --- |
 | Mines and hazard pads | `hazard` pink with a chevron | Still `#ff5a3d` (`PALETTE.bad`), which `npm run palette` reserves as "danger"; moving it means re-picking the ball inks against pink |
-| Boot | Grid draws on, rails trace in, balls flicker up | The Boot transition traces the rails (§8.5); the grid draw-on and ball flicker are not built |
-| Rail hit | The rail flashes, then a `mult` light runs along it | The score feed lights the rail it pays from; no run of light yet |
+| Boot | Grid draws on, rails trace in, balls flicker up | The Boot transition traces the rails (§8.5) and the rack rezzes in (§8.5e); the grid draw-on is not built |
+| Rail hit | The rail flashes, then a `mult` light runs along it | The score feed lights the rail it pays from. A run of light on every hit was built and rejected in review (§8.5e); this row needs a new idea or deleting |
 | Fonts in the single-file build | The three faces | `npm run build:single` does not inline `./fonts`, so that build falls back to system faces |
 | Old guide | — | `docs/STYLE_GUIDE.md` is superseded and kept only for history |
 

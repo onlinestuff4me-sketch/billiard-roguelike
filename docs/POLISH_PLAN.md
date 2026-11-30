@@ -4,7 +4,7 @@ A review of the level designs, sound, animation, UI and feel of Lightline, and a
 
 **Review page** (every item side by side, current vs proposed, with Approve / Maybe / Reject): https://claude.ai/artifact/15qPVfkdv8MmpqZWjjbvmW (private to the owner). Decisions are recorded in the last section as they arrive.
 
-**Rules this plan keeps:** aiming and shot physics do not change (the preview must agree 100% with the played shot); every prototype is behind a switch in `src/ui/Polish.js` and off by default; nothing here undoes a review decision in `docs/DESIGN_BIBLE.md` without saying so (two items touch one: A4 and A5).
+**Rules this plan keeps:** aiming and shot physics do not change (the preview must agree 100% with the played shot); every effect is behind a switch in `src/ui/Polish.js`, on only once approved in review (the last section records what was); nothing here undoes a review decision in `docs/DESIGN_BIBLE.md` without saying so (two items touch one: A4 and A5).
 
 ## 1. How the game was reviewed
 
@@ -346,4 +346,22 @@ Proposal (item F2): measure before changing. Add a frame-time probe (a rolling a
 
 ## 8. Decisions
 
-None yet. Round 1 is out for review.
+### Round 1 (30 November 2026)
+
+| Item | Verdict | What happened |
+| --- | --- | --- |
+| L0 · Targets | Approved | Applied to all 13 tables in `tables.json` from the measured robust totals (275, 350, 250, 275, 675, 575, 800, 725, 625, 925, 675, 1600, 1475). Tables being redesigned get theirs re-set when their layouts land. |
+| LX · Tables 3, 6, 7, 8 | Approved | Layout search under way for round 2. |
+| L4 · Table 4 | Rejected | "This shot is too hard without scratching... isn't there a cooler and more dynamic way to teach this? Such as one ball goes to corner pocket, cue ricochets and strikes a nearby ball into the side pocket." Round 2 searches for exactly that: a pot and a carom, with a scratch-free window. |
+| L10 · Table 10 | Rejected | "This clip didn't even demonstrate going thru the free shot ring... players need to bank their shots to pass thru the free shot ring and hit balls in." Round 2: the ring on a banked path, and the clip shows it taken. |
+| L12 · Table 12 | Approved | New layout in `tables.json`; aim check 100%. |
+| S1 to S8 · Sound | Rejected | "These sound AI-made. We need sounds that are like casino slot machine sounds, highly energetic and techno." Nothing from the first sound pass ships. Round 2 proposes a new direction. |
+| A1 · Rail light-run | Rejected | Prototype deleted. |
+| A2 · Pocket gulp | Rejected | Prototype deleted. |
+| A3 · Rack rez-in | Approved | On by default. |
+| A4 · Idle | Approved | On by default. |
+| A5 · Full-power flash | Approved | On by default; replaces the juice round 1 pick. |
+| U1 · Menus | Approved | On by default. |
+| U2 · Target beaten | Maybe | "I like having a banner and making it a moment. But this proposal shows the banner covering the target. Can't do that." Banner moved under the TARGET line; still off, back in round 2. |
+| F1 · Contact | Approved | On by default. |
+| F2 · Phones | Approved | Frame-time probe (`?fps`), one-way step down (pixel ratio, then bloom), reported once in the anonymous stats as `quality`. Not yet timed on a real phone. |

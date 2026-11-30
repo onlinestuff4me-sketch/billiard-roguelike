@@ -42,5 +42,7 @@ circles (`radius`, optional `kind: "bumper"`).
 `node tools/tune-tables.mjs [n…]` plays each table in the built game with a
 beam search and prints two lines through it: **ROBUST**, where every shot sits
 in a run of headings at least 3° wide (a line a new player can hit), and
-**BEST**, the ceiling. Each table's `target` is set from the robust line, with
-the margin shrinking as the run goes on.
+**BEST**, the ceiling. Each table's `target` is its robust total times a margin:
+40% on Table 1, rising 3.5 points a table to 82% on Table 13, rounded to 25
+(decided in review; the measured totals are in `tools/review/levels.json`).
+Re-measure and re-apply whenever a layout, shot count or scoring rule changes.

@@ -72,19 +72,7 @@ async function cropAt(cap, x, z, w, h) {
 }
 
 const CLIPS = {
-  // a full-power bank on Table 1: two rails, then the 8 down
-  rail: { polish: { rail: 'run' }, async play(cap) {
-    await cap.start(); await cap.load(1); await cap.run(400);
-    await cap.shoot(290, 1);
-    return cap.clip(this.file, 5200, { crop: await cropAt(cap, 0, -3, 390, 560) });
-  } },
-  // a straight pot of the 1 on Table 1
-  pocket: { polish: { pocket: 'gulp' }, async play(cap) {
-    await cap.start(); await cap.load(1); await cap.run(400);
-    await cap.shoot(63, 0.7);
-    await cap.until(() => window.__game.launchHits > 0);
-    return cap.clip(this.file, 3600, { crop: await cropAt(cap, 7.2, 0.4, 240, 240) });
-  } },
+  // a straight pot of the 1 on Table 1, seen at the contact
   contact: { polish: { contact: 'snap' }, async play(cap) {
     await cap.start(); await cap.load(1); await cap.run(400);
     await cap.shoot(63, 0.7);

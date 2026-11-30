@@ -37,3 +37,26 @@ export const PERF = [
   '',
   'Proposal (item F2): measure before changing. Add a frame-time probe (a rolling average of real frame time, visible with `?fps`), then an adaptive step: if the average stays above 22 ms for two seconds, drop the pixel ratio to 1.5, and if it still does, turn bloom off for the session; never step back up mid-table. Record the tier in the anonymous stats so the real distribution is known.'
 ];
+
+/** Review decisions, by round. */
+export const DECISIONS = [
+  '### Round 1 (30 November 2026)',
+  '',
+  '| Item | Verdict | What happened |',
+  '| --- | --- | --- |',
+  '| L0 · Targets | Approved | Applied to all 13 tables in `tables.json` from the measured robust totals (275, 350, 250, 275, 675, 575, 800, 725, 625, 925, 675, 1600, 1475). Tables being redesigned get theirs re-set when their layouts land. |',
+  '| LX · Tables 3, 6, 7, 8 | Approved | Layout search under way for round 2. |',
+  '| L4 · Table 4 | Rejected | "This shot is too hard without scratching... isn\'t there a cooler and more dynamic way to teach this? Such as one ball goes to corner pocket, cue ricochets and strikes a nearby ball into the side pocket." Round 2 searches for exactly that: a pot and a carom, with a scratch-free window. |',
+  '| L10 · Table 10 | Rejected | "This clip didn\'t even demonstrate going thru the free shot ring... players need to bank their shots to pass thru the free shot ring and hit balls in." Round 2: the ring on a banked path, and the clip shows it taken. |',
+  '| L12 · Table 12 | Approved | New layout in `tables.json`; aim check 100%. |',
+  '| S1 to S8 · Sound | Rejected | "These sound AI-made. We need sounds that are like casino slot machine sounds, highly energetic and techno." Nothing from the first sound pass ships. Round 2 proposes a new direction. |',
+  '| A1 · Rail light-run | Rejected | Prototype deleted. |',
+  '| A2 · Pocket gulp | Rejected | Prototype deleted. |',
+  '| A3 · Rack rez-in | Approved | On by default. |',
+  '| A4 · Idle | Approved | On by default. |',
+  '| A5 · Full-power flash | Approved | On by default; replaces the juice round 1 pick. |',
+  '| U1 · Menus | Approved | On by default. |',
+  '| U2 · Target beaten | Maybe | "I like having a banner and making it a moment. But this proposal shows the banner covering the target. Can\'t do that." Banner moved under the TARGET line; still off, back in round 2. |',
+  '| F1 · Contact | Approved | On by default. |',
+  '| F2 · Phones | Approved | Frame-time probe (`?fps`), one-way step down (pixel ratio, then bloom), reported once in the anonymous stats as `quality`. Not yet timed on a real phone. |'
+];

@@ -1288,6 +1288,16 @@ export const RENDER = {
     /** Disabled automatically when the device reports few cores. */
     minHardwareConcurrency: 4
   },
+  /**
+   * ADAPTIVE QUALITY (polish plan F2). The scene is light; the cost on a phone
+   * is fill rate (a 2x half-float buffer through the bloom every frame), and
+   * the core count says little about the GPU. So frame time is measured, and
+   * when its rolling average stays above `frameMs` for `seconds`, quality
+   * steps down once: first the pixel ratio to `lowPixelRatio`, then, if that
+   * was not enough, the bloom off. It never steps back up in a session, so
+   * the look does not flicker, and never mid-shot.
+   */
+  adaptive: { frameMs: 22, seconds: 2, lowPixelRatio: 1.5 },
   /** Slight camera tilt sells the 3D primitives without hurting aim reading. */
   cameraTilt: 0.0,
   cameraHeight: 60,
