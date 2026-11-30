@@ -657,7 +657,8 @@ export class Juice {
    * 10. SLAM TITLE
    * ---------------------------------------------------------------- */
 
-  slam(text) {
+  /** `ms` shortens the whole title (the polish plan's held full-power beat). */
+  slam(text, ms) {
     const style = this.on('slam');
     if (!style) return Promise.resolve();
     const big = style === 'big';
@@ -676,7 +677,7 @@ export class Juice {
         { transform: 'translate(-50%, -50%) rotate(-6deg) scale(1)', opacity: 1, offset: 0.82 },
         { transform: 'translate(-50%, -50%) rotate(-6deg) scale(1.06)', opacity: 0 }
       ],
-      { duration: big ? 1100 : 900, easing: 'linear' }
+      { duration: ms || (big ? 1100 : 900), easing: 'linear' }
     ).then(() => box.remove());
   }
 

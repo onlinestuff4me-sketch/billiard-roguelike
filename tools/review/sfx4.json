@@ -1,0 +1,79 @@
+{
+  "packs": {
+    "casino": {
+      "title": "Casino Audio (54 casino sound effects)",
+      "by": "Kenney",
+      "url": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips",
+      "dir": "x-casino/Audio"
+    },
+    "interface": {
+      "title": "Interface Sounds",
+      "by": "Kenney",
+      "url": "https://opengameart.org/content/interface-sounds",
+      "dir": "x-interface/Audio"
+    },
+    "ui": {
+      "title": "UI Audio (51 UI sound effects)",
+      "by": "Kenney",
+      "url": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+      "dir": "x-51-ui"
+    },
+    "rpg": {
+      "title": "RPG Audio (50 RPG sound effects)",
+      "by": "Kenney",
+      "url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "dir": "x-50-rpg/OGG"
+    },
+    "jingles": {
+      "title": "Music Jingles (85 short music jingles)",
+      "by": "Kenney",
+      "url": "https://opengameart.org/content/85-short-music-jingles",
+      "dir": "x-85-short/OGG"
+    },
+    "bfh": {
+      "title": "75 CC0 breaking / falling / hit sfx",
+      "by": "rubberduck",
+      "url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+      "dir": "x-75-cc0"
+    },
+    "freesound": {
+      "title": "Freesound, see docs/SFX_LICENSES.md",
+      "by": "various",
+      "url": "https://freesound.org",
+      "dir": "../snd/raw"
+    }
+  },
+  "sounds": [
+    ["strike-a", "freesound", "clack.mp3", 0.2],
+    ["strike-b", "bfh", "bfh1_hit_08.ogg", 0.2],
+    ["strike-c", "bfh", "bfh1_hit_04.ogg", 0.2],
+    ["contact-a", "casino", "chips-collide-1.ogg", 0.2],
+    ["contact-b", "bfh", "bfh1_glass_hit_01.ogg", 0.2],
+    ["contact-c", "interface", "glass_002.ogg", 0.2],
+    ["rail-a", "freesound", "railreal.mp3", 0.22],
+    ["rail-b", "interface", "drop_003.ogg", 0.2],
+    ["rail-c", "bfh", "bfh1_wood_hit_03.ogg", 0.22],
+    ["pocket-a", "casino", "die-throw-1.ogg", 0.25],
+    ["pocket-b", "casino", "die-throw-4.ogg", 0.25],
+    ["pocket-c", "interface", "bong_001.ogg", 0.25],
+    ["number-kept", "freesound", "retrocoin.mp3", 0.45],
+    ["lock-a", "rpg", "metalLatch.ogg", 0.2],
+    ["lock-b", "freesound", "clank.mp3", 0.2],
+    ["lock-c", "bfh", "bfh1_metal_hit_05.ogg", 0.22],
+    ["slam-a", "bfh", "bfh1_metal_hit_02.ogg", 0.6],
+    ["slam-b", "interface", "confirmation_002.ogg", 0.6],
+    ["slam-c", "freesound", "sixth.mp3", 0.6],
+    ["coin-a", "freesound", "coinobj.mp3", 0.2],
+    ["coin-b", "casino", "chips-stack-4.ogg", 0.2],
+    ["coin-c", "casino", "chip-lay-2.ogg", 0.2],
+    ["clear-a", "jingles", "jingles_STEEL/jingles_STEEL00.ogg", 0],
+    ["clear-b", "jingles", "jingles_NES/jingles_NES13.ogg", 0],
+    ["clear-c", "interface", "confirmation_004.ogg", 0.6],
+    ["scratch-a", "interface", "error_007.ogg", 0.25],
+    ["scratch-b", "freesound", "buzzer.mp3", 0.3],
+    ["scratch-c", "interface", "question_004.ogg", 0.3],
+    ["tap-a", "interface", "click_001.ogg", 0.1],
+    ["tap-b", "ui", "switch13.wav", 0.1],
+    ["tap-c", "interface", "select_001.ogg", 0.1]
+  ]
+}

@@ -788,6 +788,15 @@ excitement or casino-vibe, still a bit muted, and lack clarity and simplicity
 sound)." Decided: **recorded sounds** for the signature moments, one clear
 sound per event, no echo tails. §9 stays as built until those are picked.
 
+Round 3 sharpened the rule: **one hit = one sound**. An event plays a single
+recording cut to a single hit (60 to 250 ms on the table; only CLEAR! and a
+win run longer), never a stack or a sequence. `tools/review/sfx_measure.py`
+counts the hits and cuts; sources and licences are in `docs/SFX_LICENSES.md`.
+
+**On trial, off by default**: `portal` (the teleport shown: warp, burst or
+link) and `power: 'hold'` (the table freezes while FULL POWER!! is read, so a
+title never covers a table moment).
+
 **Phones** (`RENDER.adaptive`): frame time is measured, and when its rolling
 average stays above 22 ms for two seconds quality steps down once, never
 back up in a session and never mid-shot: pixel ratio 2 to 1.5, then the bloom

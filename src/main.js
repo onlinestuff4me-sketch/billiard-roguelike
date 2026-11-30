@@ -1264,6 +1264,8 @@ tray.onCancel = cancelHeld;
  * this is as far as the cue goes.
  */
 let wasMaxed = false;
+/** Seconds the table is held, and ms the title takes, when the hold is on. */
+const POWER_HOLD = { freeze: 0.42, title: 520 };
 
 function noteAimPower(aim) {
   // The same threshold the ring and the stick use, so everything lands at once.
@@ -1330,7 +1332,14 @@ function juiceStrike(aim, shown) {
   setTimeout(() => {
     juice.strike({ x, z, dirX, dirZ, power, maxed });
     juice.startTrail(power, maxed);
-    if (maxed) juice.slam('Full power!!');
+    if (maxed) {
+      // ON TRIAL (polish plan, round 4): the table waits while the title is
+      // read, and moves again as it leaves, so the title never covers a
+      // teleport, a pot or anything else. A freeze, so the shot is the same.
+      const held = polish.on('power') && juice.on('slam');
+      if (held) engine.hitStop(POWER_HOLD.freeze);
+      juice.slam('Full power!!', held ? POWER_HOLD.title : undefined);
+    }
   }, at);
 }
 

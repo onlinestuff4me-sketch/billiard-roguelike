@@ -12,6 +12,7 @@
  *   menu      the home screen boots; panels arrive; buttons dip      boot
  *   flash     the full-power strike: light from the ball, no whiteout  soft
  *   target    the score passes the target mid-table                  band
+ *   power     the table waits for FULL POWER!! to be read (trial, off)  hold
  *   portal    a ball goes through a ring (on trial, off)             warp | burst | link
  *
  * THE PICKS (review rounds 1 and 2), all on by default. Rejected and deleted:
@@ -32,7 +33,8 @@ export const POLISH_OPTIONS = {
   portal: ['warp', 'burst', 'link'],
   target: ['band'],
   menu: ['boot'],
-  flash: ['soft']
+  flash: ['soft'],
+  power: ['hold']
 };
 /** The review's picks are on; what is still on trial is off. */
 export const POLISH_DEFAULTS = {
@@ -42,7 +44,8 @@ export const POLISH_DEFAULTS = {
   portal: 'off',
   target: 'band',
   menu: 'boot',
-  flash: 'soft'
+  flash: 'soft',
+  power: 'off'
 };
 
 const CYAN = '#22e8ff';

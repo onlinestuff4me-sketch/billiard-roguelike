@@ -35,3 +35,41 @@ Every sound auditioned on the round 3 review page. All are Creative Commons 0 (p
 | retrofail.mp3 | Retro video game sfx - Fail | OwlStorm | CC0 1.0 | https://freesound.org/people/OwlStorm/sounds/404743/ |
 | losefunny.mp3 | Lose_Funny_Retro_Video Game | cabled_mess | CC0 1.0 | https://freesound.org/people/cabled_mess/sounds/371451/ |
 | menuclick.mp3 | Menu Selection Click | NenadSimic | CC0 1.0 | https://freesound.org/people/NenadSimic/sounds/171697/ |
+
+## Round 4: single hits
+
+The options on the round 4 page. Each is one file from the pack named, cut to one hit by `tools/review/sfx_measure.py`. All CC0 1.0 (public domain); the Kenney and rubberduck packs were downloaded from their OpenGameArt pages, where the licence is stated.
+
+| Option | Hits | Length | From | By | File in pack | Source |
+|---|---|---|---|---|---|---|
+| strike-a | 1 | 128 ms | Freesound | Za-Games | clack.mp3 | https://freesound.org/people/Za-Games/sounds/539854/ |
+| strike-b | 1 | 142 ms | 75 CC0 breaking / falling / hit sfx | rubberduck | bfh1_hit_08.ogg | https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx |
+| strike-c | 1 | 99 ms | 75 CC0 breaking / falling / hit sfx | rubberduck | bfh1_hit_04.ogg | https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx |
+| contact-a | 1 | 68 ms | Casino Audio (54 casino sound effects) | Kenney | chips-collide-1.ogg | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips |
+| contact-b | 1 | 78 ms | 75 CC0 breaking / falling / hit sfx | rubberduck | bfh1_glass_hit_01.ogg | https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx |
+| contact-c | 1 | 70 ms | Interface Sounds | Kenney | glass_002.ogg | https://opengameart.org/content/interface-sounds |
+| rail-a | 1 | 144 ms | Freesound | mccarthy@bedmas.com | railreal.mp3 | https://freesound.org/people/mccarthy@bedmas.com/sounds/42364/ |
+| rail-b | 1 | 80 ms | Interface Sounds | Kenney | drop_003.ogg | https://opengameart.org/content/interface-sounds |
+| rail-c | 1 | 183 ms | 75 CC0 breaking / falling / hit sfx | rubberduck | bfh1_wood_hit_03.ogg | https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx |
+| pocket-a | 1 | 58 ms | Casino Audio (54 casino sound effects) | Kenney | die-throw-1.ogg | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips |
+| pocket-b | 1 | 73 ms | Casino Audio (54 casino sound effects) | Kenney | die-throw-4.ogg | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips |
+| pocket-c | 1 | 104 ms | Interface Sounds | Kenney | bong_001.ogg | https://opengameart.org/content/interface-sounds |
+| number-kept | 1 | 424 ms | Freesound | LilMati | retrocoin.mp3 | https://freesound.org/people/LilMati/sounds/402067/ |
+| lock-a | 1 | 149 ms | RPG Audio (50 RPG sound effects) | Kenney | metalLatch.ogg | https://opengameart.org/content/50-rpg-sound-effects |
+| lock-b | 1 | 107 ms | Freesound | BMacZero | clank.mp3 | https://freesound.org/people/BMacZero/sounds/94127/ |
+| lock-c | 1 | 213 ms | 75 CC0 breaking / falling / hit sfx | rubberduck | bfh1_metal_hit_05.ogg | https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx |
+| slam-a | 1 | 239 ms | 75 CC0 breaking / falling / hit sfx | rubberduck | bfh1_metal_hit_02.ogg | https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx |
+| slam-b | 1 | 501 ms | Interface Sounds | Kenney | confirmation_002.ogg | https://opengameart.org/content/interface-sounds |
+| slam-c | 1 | 228 ms | Freesound | plasterbrain | sixth.mp3 | https://freesound.org/people/plasterbrain/sounds/396193/ |
+| coin-a | 1 | 131 ms | Freesound | Leszek_Szary | coinobj.mp3 | https://freesound.org/people/Leszek_Szary/sounds/146723/ |
+| coin-b | 1 | 94 ms | Casino Audio (54 casino sound effects) | Kenney | chips-stack-4.ogg | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips |
+| coin-c | 1 | 58 ms | Casino Audio (54 casino sound effects) | Kenney | chip-lay-2.ogg | https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips |
+| clear-a | 4 | 846 ms | Music Jingles (85 short music jingles) | Kenney | jingles_STEEL00.ogg | https://opengameart.org/content/85-short-music-jingles |
+| clear-b | 5 | 1000 ms | Music Jingles (85 short music jingles) | Kenney | jingles_NES13.ogg | https://opengameart.org/content/85-short-music-jingles |
+| clear-c | 1 | 340 ms | Interface Sounds | Kenney | confirmation_004.ogg | https://opengameart.org/content/interface-sounds |
+| scratch-a | 1 | 171 ms | Interface Sounds | Kenney | error_007.ogg | https://opengameart.org/content/interface-sounds |
+| scratch-b | 1 | 282 ms | Freesound | KevinVG207 | buzzer.mp3 | https://freesound.org/people/KevinVG207/sounds/331912/ |
+| scratch-c | 1 | 289 ms | Interface Sounds | Kenney | question_004.ogg | https://opengameart.org/content/interface-sounds |
+| tap-a | 1 | 46 ms | Interface Sounds | Kenney | click_001.ogg | https://opengameart.org/content/interface-sounds |
+| tap-b | 1 | 17 ms | UI Audio (51 UI sound effects) | Kenney | switch13.wav | https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks |
+| tap-c | 1 | 29 ms | Interface Sounds | Kenney | select_001.ogg | https://opengameart.org/content/interface-sounds |

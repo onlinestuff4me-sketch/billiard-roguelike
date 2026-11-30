@@ -381,12 +381,21 @@ Proposal (item F2): measure before changing. Add a frame-time probe (a rolling a
 | U2b · Banner as a band | Approved | On by default. |
 | U2a, U2c · Banner under the target, tag beside the score | Rejected | Deleted. |
 
-### Round 3 (out for review)
+### Round 3 (30 November 2026)
 
 Review page: https://claude.ai/artifact/AeCN7wAbpk9PEY7CL74vqN (private to the owner).
 
 - **Sound from recordings.** 31 public-domain (CC0) sounds from Freesound, each checked on its own page, trimmed to one clean hit and levelled (`tools/review/samples.json` lists title, author and link; about 540 KB). Three options per event for the strike, ball contact, rail, pocket, a number landing, the lock, the slam, coins, CLEAR!, a mistake, and one or two for a menu tap. Played dry: one sample, no echo. Chosen by name, length and popularity, not by ear. The connected Epidemic Sound catalog was not used: its licence covers a track in a video, not files shipped in a game.
 - **Table 8.** The round 2 layout with a teleport that shows (`portal: 'warp'` in `src/ui/Polish.js`, off by default): the entry ring closes on the ball, a bolt runs between the rings, the far ring bursts, the table holds 70 ms. Detected from the ball's jump between frames; `PhysicsSystem.js` is not edited.
+
+What came back: the sounds were turned down again ("one hit = one sound, not a long sound effect of lots of things happening"), with one pick kept (a number landing: the retro coin). Measured afterwards, the complaint was exact: the slam option had 20 hits in it, the pocket 7, the payout 52. The teleport "looks good", but the FULL POWER!! banner covered it.
+
+### Round 4 (out for review)
+
+Review page: https://claude.ai/artifact/K5toPESfWbngAfhG8xLCPS (private to the owner).
+
+- **Sound as single hits.** One recording per event, nothing stacked. `tools/review/sfx_measure.py` counts the hits in a recording (peaks within 20 dB of the loudest, after a 6 dB dip) and cuts it to the loudest one, ending where it has died to -40 dB; the page prints the count and the length under every option. 31 files from `tools/review/sfx4.json`: Kenney's casino, interface, UI, RPG and jingle packs and rubberduck's impact pack (all CC0, from OpenGameArt), and seven of the round 3 Freesound recordings re-cut. Table hits are 58 to 239 ms; slam options up to 501 ms; CLEAR! has two short jingles and one chime. Sources and licences: `docs/SFX_LICENSES.md`. kenney.nl itself refuses scripted downloads, so the packs came from Kenney's OpenGameArt pages; his Impact Sounds pack is not there.
+- **Full power holds the table.** `power: 'hold'` in `src/ui/Polish.js`, off by default: at the strike of a full-power shot the table freezes 0.42 s while the title plays in 520 ms (from 1100), and moves as it leaves. A freeze only; `check-aim-run` still agrees 100% on all 13 tables.
 
 ## 9. Round 2 (out for review)
 

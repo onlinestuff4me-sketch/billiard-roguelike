@@ -308,3 +308,7 @@ question every procedurally generated room in the run silently assumes a
 - `review/items.mjs`, `review/levels.json` — the plan as data. `review/build.mjs <out> <clips>` writes `docs/POLISH_PLAN.md` and the review page (`index.html`, `data.js`, `sound.js`, `clips/`), which is published as an artifact.
 
 Needs `npx vite build` first and `CHROMIUM_PATH` pointing at a Chromium.
+
+## review/sfx_measure.py
+
+Counts the hits in a recording and cuts it to one (`measure <files>`, `cut <in> <out.wav> [cap]`, `whole <in> <out.wav>`). Needs ffmpeg and numpy. `review/sfx4.json` lists the round 4 candidates and their packs; `review/build4.mjs` builds that review page.
