@@ -770,7 +770,7 @@ off). Presentation only: none changes a shot, the aim or the score.
 **Tables** (round 2): Tables 3, 4, 6, 7 and 10 have their own layouts,
 measured (`tools/review/levels2.json`). Table 4's two-in-one is a carom: the
 1 into the side pocket and the cue ball on into the 2. Table 10's free-shot
-ring sits on a bank line. Table 8 waits on a clearer teleport.
+ring sits on a bank line. Table 8 (approved 30 November 2026, with the teleport shown) puts one ring by the cue ball and one behind a bar across the table; its target is 500.
 
 - **Passing the target is a moment** (`target`, round 2): when the score
   passes the target mid-table the bar takes a sweep of white, a ring leaves
@@ -793,8 +793,12 @@ recording cut to a single hit (60 to 250 ms on the table; only CLEAR! and a
 win run longer), never a stack or a sequence. `tools/review/sfx_measure.py`
 counts the hits and cuts; sources and licences are in `docs/SFX_LICENSES.md`.
 
-**On trial, off by default**: `portal` (the teleport shown: warp, burst or
-link) and `power: 'hold'` (the table freezes while FULL POWER!! is read, so a
+**The teleport is shown** (`portal: 'warp'`, picked 30 November 2026): the
+ring a ball enters closes on it, a bolt runs to the other ring, that ring
+bursts in the ball's color, and the table holds 70 ms. Drawn from the ball's
+jump between frames; the physics is not touched.
+
+**On trial, off by default**: `power: 'hold'` (the table freezes while FULL POWER!! is read, so a
 title never covers a table moment).
 
 **Phones** (`RENDER.adaptive`): frame time is measured, and when its rolling

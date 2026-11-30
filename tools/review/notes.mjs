@@ -84,6 +84,8 @@ export const DECISIONS = [
   '',
   'What came back: the sounds were turned down again ("one hit = one sound, not a long sound effect of lots of things happening"), with one pick kept (a number landing: the retro coin). Measured afterwards, the complaint was exact: the slam option had 20 hits in it, the pocket 7, the payout 52. The teleport "looks good", but the FULL POWER!! banner covered it.',
   '',
+  'Decided in chat the same day: "I like the full warp option for teleport." Shipped: Table 8\'s round 2 layout with target 500 (robust total 770 × 64.5%), and `portal: \'warp\'` on by default; the burst-only and link versions are deleted.',
+  '',
   '### Round 4 (out for review)',
   '',
   'Review page: https://claude.ai/artifact/K5toPESfWbngAfhG8xLCPS (private to the owner).',

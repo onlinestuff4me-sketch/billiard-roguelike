@@ -5,7 +5,7 @@
  */
 export const GROUPS3 = [
   { id: 'sound', title: 'Sound, from recordings', lede: 'You approved recorded sounds and asked for one clear sound per event, with more casino in it and nothing muted or echoing. Each row is today\'s sound and up to three recordings. They play dry: one sample, no echo, at most a kick under it. Pick one per row.' },
-  { id: 'levels', title: 'Table 8', lede: 'Held from round 2 until the teleport reads more clearly. Three versions, recorded on the same shot. Approve one.' }
+  { id: 'levels', title: 'Table 8', lede: 'Held from round 2 until the teleport reads more clearly. The full warp was picked and is built; the two lighter versions were dropped.' }
 ];
 const one = (s, rate = 1, gain = 1) => [[s, 0, rate, gain]];
 const three = (s, gap, rates, gain = 1) => rates.map((r, i) => [s, i * gap, r, gain]);
@@ -61,23 +61,5 @@ export const ITEMS3 = [
     fits: 'Design bible law 8: nothing changes without being shown to change. Mint is already the portal\'s color on the table.',
     risk: 'The busiest of the three. It is drawn from the ball\'s jump between two frames, so the crossing in the physics is untouched. Approving any of the three also ships Table 8\'s round 2 layout (its limits from round 2 stand: only 2 of the robust line\'s 5 pots go through the ring).',
     captions: ['The ball vanishes at one ring and appears at the other.', 'The ring closes, a bolt crosses, the far ring bursts.']
-  },
-  {
-    id: 'L8b', group: 'levels', kind: 'clip', clip: 'portal-burst', mute: true, title: 'Teleport B: a burst at the exit',
-    effort: 'S', riskLevel: 'Low', toggle: "portal: 'burst'",
-    problem: 'The same brief, with less on screen.',
-    proposal: 'Nothing at the entry and no line across. The far ring flashes and bursts in the ball\'s color, light fans out the way the ball is heading, and the table holds for a beat (70 ms).',
-    fits: 'Puts the light where the eye has to go next: where the ball now is.',
-    risk: 'It does not show where the ball came from, so on a table with more than one pair of rings it would say less than A or C.',
-    captions: ['The ball vanishes at one ring and appears at the other.', 'A flash and a burst at the exit, and a held beat.']
-  },
-  {
-    id: 'L8c', group: 'levels', kind: 'clip', clip: 'portal-link', mute: true, title: 'Teleport C: a line that links the rings',
-    effort: 'S', riskLevel: 'Low', toggle: "portal: 'link'",
-    problem: 'The same brief, as a link instead of a flash.',
-    proposal: 'A line of light draws from the ring the ball entered to the ring it left by, holds for about half a second and fades, with a small ring at each end. No hold on the table.',
-    fits: 'The calmest of the three: it explains the route and leaves the shot\'s rhythm alone.',
-    risk: 'The line crosses the middle of the table for most of a second and can run over balls and plates.',
-    captions: ['The ball vanishes at one ring and appears at the other.', 'A line links the two rings for a moment.']
   }
 ];
