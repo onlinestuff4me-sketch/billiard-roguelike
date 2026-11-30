@@ -10,7 +10,8 @@
  */
 
 import * as THREE from 'three';
-import { PLAYER, PHYSICS, FOCUS, PALETTE, TRAJECTORY, ARENA, RULES, LAYER, SHOT } from '../config.js';
+import { PLAYER, PHYSICS, FOCUS, PALETTE, TRAJECTORY, ARENA, RULES, LAYER, SHOT, crispBalls } from '../config.js';
+import { dressCrisp } from './BallLook.js';
 
 const clamp = (value, lo, hi) => Math.min(Math.max(value, lo), hi);
 
@@ -1559,7 +1560,18 @@ export class Player {
     this.halo.position.y = 0.03;
     this.group.add(this.halo);
 
+    // THE CRISP LOOKS (BALL_LOOK): out of the bloom, a bright rim at the edge
+    // and no halo ring on the felt outside it. The cue ball's rim is lifted
+    // furthest toward white: it is the one ball at glow-2.
+    if (crispBalls()) {
+      this.halo.visible = false;
+      this.core.layers.set(LAYER.crisp);
+      this.crisp = dressCrisp(this.group, this.body, PLAYER.radius, PLAYER.radius, { lift: 0.3 });
+    }
+
     this.trail = new TrailRibbon(PLAYER.trailPoints, PLAYER.trailWidth, PALETTE.trail);
+    // ...and its ribbon: bloomed, it hazed round the ball and onto the next.
+    if (crispBalls()) this.trail.mesh.layers.set(LAYER.crisp);
     this.aimRenderer = new AimRenderer();
 
     this.scene.add(this.group);
@@ -1884,7 +1896,8 @@ export class Player {
     this.coreMat.color.setHex(this.flashTimer > 0 ? 0xffffff : PALETTE.playerCore);
 
     // Velocity-aligned squash sells momentum without any animation data.
-    if (speed > 1) {
+    // Not in the crisp looks: a ball is rigid.
+    if (speed > 1 && !this.crisp) {
       const stretch = 1 + Math.min(speed / PLAYER.launchSpeed, 1) * 0.35;
       const squash = 1 / Math.sqrt(stretch);
       this.body.scale.set(squash, squash, squash);
@@ -1926,6 +1939,7 @@ export class Player {
     this.coreMat.dispose();
     this.halo.geometry.dispose();
     this.haloMat.dispose();
+    if (this.crisp) this.crisp.dispose();
     this.trail.dispose();
     this.aimRenderer.dispose();
   }

@@ -27,6 +27,7 @@
  */
 
 import * as THREE from 'three';
+import { LAYER, crispBalls } from '../config.js';
 
 const KEY = 'lightline-juice-v2';
 export const JUICE_OPTIONS = {
@@ -332,6 +333,9 @@ export class Juice {
     mesh.frustumCulled = false;
     mesh.renderOrder = 3;
     mesh.visible = false;
+    // The crisp ball looks keep the streak out of the bloom: bloomed, it hazed
+    // round the ball it trails and over the ball it hits.
+    if (crispBalls()) mesh.layers.set(LAYER.crisp);
     scene.add(mesh);
     this.trail = { mesh, geo, pos, col };
     this._trailColor = new THREE.Color();

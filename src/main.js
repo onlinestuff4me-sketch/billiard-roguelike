@@ -20,6 +20,7 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { Pass } from 'three/examples/jsm/postprocessing/Pass.js';
 
 import {
   ARENA,
@@ -42,7 +43,7 @@ import {
   TUTORIAL,
   PROGRESSION,
   LAYER,
-  MOMENTS, BALL_NUMERALS, SCORE_FEED, TEACH } from './config.js';
+  MOMENTS, BALL_NUMERALS, SCORE_FEED, TEACH, BALL_LOOK, crispBalls } from './config.js';
 import { Engine } from './core/Engine.js';
 import { InputManager } from './core/InputManager.js';
 import { AudioManager } from './core/AudioManager.js';
@@ -154,6 +155,48 @@ function bloomAllowed() {
 
 let composer = null;
 
+/**
+ * THE BLOOM'S SOURCE WITHOUT THE BALLS (crisp ball looks only, BALL_LOOK).
+ *
+ * The full image is still drawn in one pass, balls and all, so depth and draw
+ * order are exactly what they are in the shipped look. This pass draws the
+ * scene a second time with LAYER.crisp left out and hands THAT to the bloom as
+ * the image it takes its bright areas from. The bloom is still added over the
+ * full image: the rails, pockets and grid glow as they always did, and a ball
+ * adds no glow of its own, so its edge stays where the ball ends.
+ */
+class BloomSourcePass extends Pass {
+  constructor(bloom) {
+    super();
+    this.needsSwap = false;
+    this.target = new THREE.WebGLRenderTarget(1, 1, {
+      type: THREE.HalfFloatType,
+      colorSpace: THREE.LinearSRGBColorSpace
+    });
+    const source = this.target;
+    const uniform = bloom.highPassUniforms.tDiffuse;
+    // UnrealBloomPass points this at the full image every frame; keep it here.
+    Object.defineProperty(uniform, 'value', { get: () => source.texture, set() {} });
+  }
+
+  setSize(width, height) {
+    this.target.setSize(width, height);
+  }
+
+  render(r) {
+    const mask = camera.layers.mask;
+    camera.layers.set(LAYER.world);
+    r.setRenderTarget(this.target);
+    r.clear();
+    r.render(scene, camera);
+    camera.layers.mask = mask;
+  }
+
+  dispose() {
+    this.target.dispose();
+  }
+}
+
 function buildComposer(width, height) {
   if (!bloomAllowed()) return;
   // THE COMPOSER GETS AN EXPLICITLY LINEAR TARGET.
@@ -171,9 +214,14 @@ function buildComposer(width, height) {
   // The passes want linear light in and OutputPass wants to be the only thing
   // that encodes. Measured with tools/check-palette.mjs, which samples the
   // real framebuffer.
+  // The crisp ball looks (BALL_LOOK) also antialias the composite: without
+  // the bloom over them, a ball's edge is a hard line, and an aliased hard
+  // line is a staircase.
+  const crisp = crispBalls();
   const target = new THREE.WebGLRenderTarget(width, height, {
     type: THREE.HalfFloatType,
-    colorSpace: THREE.LinearSRGBColorSpace
+    colorSpace: THREE.LinearSRGBColorSpace,
+    samples: crisp ? 4 : 0
   });
   composer = new EffectComposer(renderer, target);
   composer.addPass(new RenderPass(scene, camera));
@@ -183,6 +231,7 @@ function buildComposer(width, height) {
     RENDER.bloom.radius,
     RENDER.bloom.threshold
   );
+  if (crisp) composer.addPass(new BloomSourcePass(bloomPass));
   composer.addPass(bloomPass);
   composer.addPass(new OutputPass());
   // Exposed for tools/check-palette.mjs, which measures the colors the player
@@ -512,13 +561,24 @@ function buildTable(target) {
     [[W, -H + gapX(tr)], [W, mr.z - gapX(mr)], [W - cushT, mr.z - gapX(mr) - jawOf(mr)], [W - cushT, -H + gapX(tr) + jawOf(tr)]],
     [[W, mr.z + gapX(mr)], [W, H - gapX(br)], [W - cushT, H - gapX(br) - jawOf(br)], [W - cushT, mr.z + gapX(mr) + jawOf(mr)]]
   ];
-  for (const quad of runs) {
+  // THE CRISP BALL LOOKS (BALL_LOOK) PUT THE CUSHION'S NOSE WHERE A BALL STOPS.
+  // The physics bounces a ball off the frame line (ARENA.halfW/halfH), but the
+  // cushions are drawn INSIDE that line, railThickness deep — more than a
+  // ball's radius — so a ball against a rail was drawn sunk into it, its edge
+  // and the rail's lit edge on top of each other. Drawn one thickness further
+  // out, the cushion's face is the line the ball touches. Drawing only: the
+  // table, its pockets and every shot are unchanged.
+  const out = crispBalls() ? cushT : 0;
+  const shift = [[0, -out], [0, out], [-out, 0], [-out, 0], [out, 0], [out, 0]];
+  runs.forEach((quad, i) => {
     const run = cushion(quad);
+    run.position.x = shift[i][0];
+    run.position.z = shift[i][1];
     table.add(run);
     const edges = new THREE.LineSegments(new THREE.EdgesGeometry(run.geometry, 30), railEdgeMat);
-    edges.position.y = 0.01;
+    edges.position.set(shift[i][0], 0.01, shift[i][1]);
     table.add(edges);
-  }
+  });
 
   /* -- the pockets themselves ----------------------------------------- *
    *
@@ -6020,6 +6080,8 @@ if (typeof window !== 'undefined') {
     if (BALL_NUMERALS.options.includes(style)) BALL_NUMERALS.style = style;
     return BALL_NUMERALS.style;
   };
+  /** Review: which ball look this page loaded with (BALL_LOOK; read only, it is chosen at startup). */
+  window.__ballLook = () => BALL_LOOK.look;
   window.__moment = (kind, variant) => {
     if (MOMENTS.options[kind]?.includes(variant)) MOMENTS[kind] = variant;
     applyMoments();
@@ -6653,7 +6715,9 @@ function frame(now) {
   // So the numeral stops being part of the lit scene. It is drawn in a second
   // pass, straight onto the composited image, where nothing can bleed into it.
   if (composer) {
-    camera.layers.disable(LAYER.overlay);
+    camera.layers.set(LAYER.world);
+    // the crisp ball looks' layer is part of the image, just not of the bloom
+    camera.layers.enable(LAYER.crisp);
     composer.render();
     camera.layers.set(LAYER.overlay);
     const clear = renderer.autoClear;

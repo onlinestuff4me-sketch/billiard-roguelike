@@ -1264,8 +1264,61 @@ export const CSS_PALETTE = {
  * blurs its own glow straight over a one-pixel stroke, and no choice of ink
  * survives it (see numberTexture in src/entities/Enemy.js). Drawn after the
  * composite instead, it is simply there.
+ *
+ * `crisp` is the lit scene WITHOUT the bloom: drawn in the same pass as
+ * `world`, so depth and draw order are unchanged, but left out of the image
+ * the bloom is taken from. Only the crisp ball looks (BALL_LOOK) use it.
  */
-export const LAYER = { world: 0, overlay: 1 };
+export const LAYER = { world: 0, overlay: 1, crisp: 2 };
+
+/**
+ * HOW A BALL'S EDGE IS DRAWN (on trial, from review: "balls seem to morph into
+ * each other and into walls").
+ *
+ *   current    as shipped: the ball is in the bloom, with a ground ring outside
+ *              its edge (the cue ball's halo, an object ball's marker) and
+ *              squash-and-stretch while it moves
+ *   crisp      the ball is left out of the bloom and draws its own light: a
+ *              solid disc with a bright rim at the edge and nothing outside it.
+ *              No ring on the felt, no squash. Edges are antialiased (MSAA).
+ *   crisp-lit  crisp, plus a thin glow line on the felt just outside the edge
+ *              (a few pixels, fading out). A neighbor's body covers it, so it
+ *              never runs over another ball.
+ *
+ * Read once at startup from localStorage `lightline-ball-look`, which a
+ * `?balls=<look>` on the URL also sets. Presentation only: no physics, no
+ * preview, no scoring reads it.
+ */
+export const BALL_LOOK = {
+  look: 'current',
+  options: ['current', 'crisp', 'crisp-lit'],
+  storageKey: 'lightline-ball-look',
+  /** The rim: a band inside the edge, from this fraction of the radius out. */
+  rimInner: 0.84,
+  /** How far the rim is lifted toward white. 0: the ball's own color, unlit, so
+   *  brighter than the lit body but no paler (npm run palette samples it). */
+  rimLift: 0,
+  /** The glow inside the rim: from this fraction of the radius, fading in. */
+  innerGlowFrom: 0.5,
+  innerGlowOpacity: 0.55,
+  /** crisp-lit: the outer line, as a fraction of the radius past the edge. */
+  outerGlow: 0.25,
+  outerGlowOpacity: 0.7
+};
+try {
+  // `?balls=crisp` on the URL picks a look on a phone and remembers it
+  // (`?balls=current` goes back), so a review needs no console.
+  const asked = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('balls') : null;
+  const saved = typeof localStorage !== 'undefined' ? localStorage.getItem(BALL_LOOK.storageKey) : null;
+  if (BALL_LOOK.options.includes(asked)) {
+    BALL_LOOK.look = asked;
+    localStorage.setItem(BALL_LOOK.storageKey, asked);
+  } else if (BALL_LOOK.options.includes(saved)) BALL_LOOK.look = saved;
+} catch {
+  /* private mode, or not in a browser */
+}
+/** True for either crisp look. */
+export const crispBalls = () => BALL_LOOK.look !== 'current';
 
 /* ------------------------------------------------------------------ *
  * RENDER — presentation toggles

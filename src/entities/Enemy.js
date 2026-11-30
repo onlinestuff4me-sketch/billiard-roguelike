@@ -14,7 +14,8 @@
  */
 
 import * as THREE from 'three';
-import { ENEMY, PHYSICS, PALETTE, ROOM, ARENA, RULES, LAYER, BALL_NUMERALS } from '../config.js';
+import { ENEMY, PHYSICS, PALETTE, ROOM, ARENA, RULES, LAYER, BALL_NUMERALS, crispBalls } from '../config.js';
+import { dressCrisp } from './BallLook.js';
 
 export const ENEMY_STATE = {
   SPAWNING: 'spawning',
@@ -357,6 +358,7 @@ export class Enemy {
       rim.rotation.x = -Math.PI / 2;
       rim.position.y = cfg.radius * 1.7;
       this.group.add(rim);
+      this.rim8 = rim;
     }
 
     // Ground marker so bodies read against the dark felt.
@@ -417,6 +419,21 @@ export class Enemy {
     this.telegraph.rotation.x = -Math.PI / 2;
     this.telegraph.position.y = 0.05;
     this.group.add(this.telegraph);
+
+    // THE CRISP LOOKS (BALL_LOOK): the ball out of the bloom with its own rim,
+    // and nothing drawn on the felt outside its edge. The spawn ring stays
+    // only for a ball that is actually spawning — a racked ball never runs an
+    // update before the first stroke, so it used to keep its ring at two radii
+    // until then.
+    if (crispBalls()) {
+      this.marker.visible = false;
+      this.telegraph.visible = false;
+      if (this.rim8) this.rim8.visible = false;
+      if (this.bandMesh) this.bandMesh.layers.set(LAYER.crisp);
+      this.crisp = dressCrisp(this.group, this.body, cfg.radius, cfg.radius * 0.85, {
+        lift: this.type === 'heavy' ? 0.62 : undefined
+      });
+    }
 
     // Stripe: the gun.
     //
@@ -930,8 +947,11 @@ export class Enemy {
     this.material.transparent = spawning;
     this.material.opacity = spawning ? 0.3 : 1;
 
-    // Velocity-aligned squash while knocked.
-    if (knocked && this.speed > 1) {
+    // Velocity-aligned squash while knocked (not in the crisp looks: a ball
+    // is rigid, and a stretched one reads as two balls running together).
+    if (this.crisp) {
+      this.body.scale.setScalar(1);
+    } else if (knocked && this.speed > 1) {
       const stretch = 1 + Math.min(this.speed / 40, 1) * 0.5;
       const squash = 1 / Math.sqrt(stretch);
       this.body.scale.set(squash, squash, squash);
@@ -1054,6 +1074,7 @@ export class Enemy {
     this.markerMat.dispose();
     this.marker.geometry.dispose();
     this.telegraphMat.dispose();
+    if (this.crisp) this.crisp.dispose();
     if (this.shieldMat) this.shieldMat.dispose();
     if (this.chargeMat) this.chargeMat.dispose();
   }
