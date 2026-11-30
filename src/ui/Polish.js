@@ -12,7 +12,7 @@
  *   menu      the home screen boots; panels arrive; buttons dip      boot
  *   flash     the full-power strike: light from the ball, no whiteout  soft
  *   target    the score passes the target mid-table                  band
- *   power     the table waits for FULL POWER!! to be read (trial, off)  hold
+ *   power     the table waits for FULL POWER!! to be read              hold
  *   portal    a ball goes through a ring                             warp
  *
  * THE PICKS (review rounds 1 and 2), all on by default. Rejected and deleted:
@@ -45,7 +45,7 @@ export const POLISH_DEFAULTS = {
   target: 'band',
   menu: 'boot',
   flash: 'soft',
-  power: 'off'
+  power: 'hold'
 };
 
 const CYAN = '#22e8ff';

@@ -102,7 +102,7 @@ const CLIPS = {
     return cap.clip(this.file, 4200, { crop: await cropAt(cap, 0, -4, 390, 600) });
   } },
   // the same shot with the table held while FULL POWER!! is read
-  power: { polish: { portal: 'warp', power: 'hold' }, off: { portal: 'warp' }, async play(cap) {
+  power: { polish: { portal: 'warp', power: 'hold' }, off: { portal: 'warp', power: 'off' }, async play(cap) {
     const spec = JSON.parse(readFileSync(new URL('../review/levels2.json', import.meta.url), 'utf8')).tables.find((t) => t.n === 8).proposed.spec;
     await cap.start(); await cap.ev((s) => window.__run.loadSpec(s, 8), spec); await cap.run(600);
     await cap.shoot(37, 1);

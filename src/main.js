@@ -1333,7 +1333,7 @@ function juiceStrike(aim, shown) {
     juice.strike({ x, z, dirX, dirZ, power, maxed });
     juice.startTrail(power, maxed);
     if (maxed) {
-      // ON TRIAL (polish plan, round 4): the table waits while the title is
+      // PICKED IN REVIEW (polish plan, round 4): the table waits while the title is
       // read, and moves again as it leaves, so the title never covers a
       // teleport, a pot or anything else. A freeze, so the shot is the same.
       const held = polish.on('power') && juice.on('slam');

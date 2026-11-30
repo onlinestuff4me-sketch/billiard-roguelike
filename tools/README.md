@@ -312,3 +312,7 @@ Needs `npx vite build` first and `CHROMIUM_PATH` pointing at a Chromium.
 ## review/sfx_measure.py
 
 Counts the hits in a recording and cuts it to one (`measure <files>`, `cut <in> <out.wav> [cap]`, `whole <in> <out.wav>`). Needs ffmpeg and numpy. `review/sfx4.json` lists the round 4 candidates and their packs; `review/build4.mjs` builds that review page.
+
+## check-power-hold.mjs
+
+Plays full-power shots through the real frame loop with the full-power hold off and on, and fails if any ball ends somewhere else. Also lists which recorded sounds loaded. Needs a build (`npx vite build`).

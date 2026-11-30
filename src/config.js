@@ -1094,7 +1094,19 @@ export const AUDIO = {
   subGain: 0.5,
   releaseGain: 0.3,
   /** Slow-mo also drops master gain slightly for an underwater feel. */
-  bulletGain: 0.78
+  bulletGain: 0.78,
+  /**
+   * RECORDED SOUNDS (polish plan, picked in review): one file per event, one
+   * hit per file, in public/sfx/ (sources in docs/SFX_LICENSES.md). `gain` is
+   * the voice's level into the same chain as every synthesized voice, so mute
+   * and the slow-motion filter apply. An event whose file has not loaded
+   * plays its synthesized sound instead.
+   */
+  samples: {
+    number: { file: 'number.wav', gain: 0.3 },
+    slam: { file: 'slam.wav', gain: 0.5 },
+    coin: { file: 'coin.wav', gain: 0.3 }
+  }
 };
 
 /* ------------------------------------------------------------------ *

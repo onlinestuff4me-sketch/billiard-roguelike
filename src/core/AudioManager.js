@@ -1,5 +1,6 @@
 /**
- * AudioManager.js — procedural Web Audio soundscape. No audio files ship.
+ * AudioManager.js — procedural Web Audio soundscape, and a few recorded
+ * one-shots (AUDIO.samples) played through the same chain.
  *
  * Signal chain:
  *
@@ -30,6 +31,8 @@ export class AudioManager {
     this.unlocked = false;
 
     this._dilation = 1;
+    /** Decoded recordings by name (see AUDIO.samples); empty until they load. */
+    this.samples = {};
     this._lastImpactAt = -1;
 
     this._onVisibility = () => {
@@ -65,6 +68,7 @@ export class AudioManager {
 
     this.noiseBuffer = this._buildNoise(1.2);
     this.unlocked = true;
+    this._loadSamples();
     this.ctx.resume?.();
     return true;
   }
@@ -95,6 +99,43 @@ export class AudioManager {
   /* ---------------------------------------------------------------- *
    * Voice builders
    * ---------------------------------------------------------------- */
+
+  /** Fetch and decode the recorded one-shots. A failure leaves the synth sound in place. */
+  _loadSamples() {
+    const base = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || './';
+    for (const [name, def] of Object.entries(AUDIO.samples || {})) {
+      if (typeof fetch !== 'function') return;
+      fetch(`${base}sfx/${def.file}`)
+        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+        .then((data) => new Promise((ok, no) => this.ctx?.decodeAudioData(data, ok, no)))
+        .then((buffer) => {
+          this.samples[name] = buffer;
+        })
+        .catch(() => {
+          /* the synthesized sound stays */
+        });
+    }
+  }
+
+  /**
+   * One recorded hit, once: no layers, no repeats. `rate` is the playback
+   * rate (pitch). Returns false when the recording is not there to play, so
+   * the caller can fall back to its synthesized sound.
+   */
+  _sample(name, rate = 1) {
+    const buffer = this.samples[name];
+    if (!this.ready || !buffer || !Number.isFinite(rate)) return false;
+    const ctx = this.ctx;
+    const src = ctx.createBufferSource();
+    const env = ctx.createGain();
+    src.buffer = buffer;
+    src.playbackRate.value = Math.min(Math.max(rate, 0.25), 4);
+    env.gain.value = AUDIO.samples[name].gain;
+    src.connect(env);
+    env.connect(this.filter);
+    src.start(ctx.currentTime);
+    return true;
+  }
 
   /**
    * A pitched voice with an exponential decay envelope.
@@ -316,6 +357,9 @@ export class AudioManager {
     const scale = AUDIO.scale;
     index = Number.isFinite(index) ? Math.min(Math.max(0, Math.floor(index)), 24) : 0;
     const semis = scale[index % scale.length] + 12 * Math.floor(index / scale.length);
+    // the recorded coin, when it is loaded: the same climb, kept within an
+    // octave and a bit so it stays a coin; MULT a fourth above POINTS
+    if (this._sample('number', Math.pow(2, Math.min(semis, 14) / 12) * (bucket === 'mult' ? 4 / 3 : 1) * (falling ? 0.5 : 1))) return;
     const freq = AUDIO.rootHz * Math.pow(2, semis / 12) * (bucket === 'mult' ? 1.5 : 1);
     if (bucket === 'mult') {
       this._tone({ type: 'sawtooth', freq, freqEnd: falling ? freq * 0.5 : undefined, duration: 0.3, gain: AUDIO.chainNoteGain * 0.42, attack: 0.006 });
@@ -329,6 +373,7 @@ export class AudioManager {
   /** A coin: a bright two-tone ding that climbs with each coin (or falls as you spend). */
   coin(index = 0, falling = false) {
     const step = Math.min(Math.max(0, index), 16);
+    if (this._sample('coin', Math.pow(2, (falling ? -step : step) / 24))) return;
     const freq = AUDIO.rootHz * 4 * Math.pow(2, (falling ? -step : step) / 24);
     this._tone({ type: 'square', freq, duration: 0.05, gain: 0.035, attack: 0.002 });
     this._tone({ type: 'sine', freq: freq * 1.5, duration: 0.16, gain: 0.07, attack: 0.002, delay: 0.035 });
@@ -358,6 +403,7 @@ export class AudioManager {
 
   /** POINTS and MULT colliding: the sub drop, under a crack. */
   scoreSlam() {
+    if (this._sample('slam')) return;
     this._tone({ type: 'sine', freq: 120, freqEnd: 38, duration: 0.5, gain: AUDIO.subGain });
     this._noise({ duration: 0.16, gain: 0.26, filterType: 'bandpass', freq: 2400, freqEnd: 500, q: 0.8 });
   }

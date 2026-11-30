@@ -798,8 +798,15 @@ ring a ball enters closes on it, a bolt runs to the other ring, that ring
 bursts in the ball's color, and the table holds 70 ms. Drawn from the ball's
 jump between frames; the physics is not touched.
 
-**On trial, off by default**: `power: 'hold'` (the table freezes while FULL POWER!! is read, so a
-title never covers a table moment).
+**Full power holds the table** (`power: 'hold'`, approved 30 November 2026):
+at the strike of a full-power shot the table freezes 0.42 s while FULL
+POWER!! plays in 520 ms, and moves as it leaves, so a title never covers a
+table moment. `tools/check-power-hold.mjs` plays shots both ways and
+compares where every ball ends.
+
+**Recorded sounds in the game** (`public/sfx/`, `AUDIO.samples`): a number
+landing, the slam and a coin, each one recorded hit through the same chain as
+the synthesized voices. Every other event is still synthesized.
 
 **Phones** (`RENDER.adaptive`): frame time is measured, and when its rolling
 average stays above 22 ms for two seconds quality steps down once, never

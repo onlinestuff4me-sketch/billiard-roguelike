@@ -73,3 +73,13 @@ The options on the round 4 page. Each is one file from the pack named, cut to on
 | tap-a | 1 | 46 ms | Interface Sounds | Kenney | click_001.ogg | https://opengameart.org/content/interface-sounds |
 | tap-b | 1 | 17 ms | UI Audio (51 UI sound effects) | Kenney | switch13.wav | https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks |
 | tap-c | 1 | 29 ms | Interface Sounds | Kenney | select_001.ogg | https://opengameart.org/content/interface-sounds |
+
+## In the game (`public/sfx/`)
+
+Loaded by `AudioManager` (`AUDIO.samples` in `src/config.js`) and played through the same chain as the synthesized sounds, so mute and the slow-motion filter apply. Each is one hit, cut by `tools/review/sfx_measure.py`, 44.1 kHz mono WAV.
+
+| File | Event | Hits | Length | Original | By | Licence | Source |
+|---|---|---|---|---|---|---|---|
+| number.wav | A number lands in POINTS or MULT (`scoreNote`) | 1 | 424 ms | Retro, Coin 01.wav | LilMati | CC0 1.0 | https://freesound.org/people/LilMati/sounds/402067/ |
+| slam.wav | Points × Mult (`scoreSlam`) | 1 | 228 ms | UI Cute Select Major 6th | plasterbrain | CC0 1.0 | https://freesound.org/people/plasterbrain/sounds/396193/ |
+| coin.wav | A coin into or out of the wallet (`coin`) | 1 | 131 ms | coin object | Leszek_Szary | CC0 1.0 | https://freesound.org/people/Leszek_Szary/sounds/146723/ |
