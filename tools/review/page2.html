@@ -305,9 +305,10 @@ footer { font-size: 14px; color: var(--muted); border-top: 1px solid var(--grid)
     row('Balls · shots', (d.spec.rack || []).length + ' · ' + d.spec.strokes);
     row('Target', String(d.target));
     row('Robust line', d.robust ? (d.robust.clears ? '' : 'short · ') + d.robust.total : 'none');
-    row('Best line', d.best ? String(d.best.total) : 'n/a');
+    if (d.best) row('Best line', String(d.best.total));
     if (d.targetOverRobust != null) row('Target ÷ robust', Math.round(d.targetOverRobust * 100) + '%');
     if (d.widestOpener != null) row('Widest opener', (d.widestOpener.width != null ? d.widestOpener.width : d.widestOpener) + '° · ' + (d.widestOpener.pots != null ? 'the ' + String(d.widestOpener.pots).replace(',', ' + ') : ''));
+    if (d.keyShot) row('Key shot', d.keyShot.width + '° of aim · pays ' + d.keyShot.paid);
     row('Uses its mechanic', d.usesMechanic == null ? 'n/a' : d.usesMechanic ? 'yes' : 'no', d.usesMechanic === false ? 'bad' : d.usesMechanic ? 'good' : '');
   }
   function levelSide(it, which, parent) {

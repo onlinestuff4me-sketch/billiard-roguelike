@@ -4,7 +4,7 @@
  * levels2.json; clips from tools/capture.
  */
 export const GROUPS2 = [
-  { id: 'levels', title: 'Levels', lede: 'The two tables you sent back, redone to your notes, and the four that still needed their own layouts. Each is measured in the real game; the clip shows its key shot.' },
+  { id: 'levels', title: 'Levels', lede: 'The two tables you sent back, redone to your notes, and the four that still needed their own layouts. Each is measured in the real game and the clip shows its key shot. One finding first: in this game\'s physics a pot from more than about 12 units away has only 2 to 3 degrees of aim, and about a third of all headings scratch. So the trick shots below are 3 degrees wide, not the 5 I was aiming for, and only Table 7 meets its whole brief. Each card says where it falls short.' },
   { id: 'sound', title: 'Sound', lede: 'Started over: slot-machine payouts crossed with techno. Bells, coin cascades, reel stops, a kick, synth stabs, risers, all ringing in tempo at 132 bpm. The key moments have two or three versions.' },
   { id: 'ui', title: 'Target beaten banner', lede: 'Three places for the banner, none of them over the target.' }
 ];

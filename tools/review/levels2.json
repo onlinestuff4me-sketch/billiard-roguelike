@@ -1,0 +1,1206 @@
+{
+ "tables": [
+  {
+   "n": 3,
+   "id": "off-the-rail",
+   "name": "Rails Add Mult",
+   "what": "one-rail kick round the wall into the 8",
+   "proposed": {
+    "spec": {
+     "id": "off-the-rail",
+     "name": "Rails Add Mult",
+     "intro": {
+      "title": "Table 3 \u00b7 Rails Add Mult",
+      "sub": "Bank off rails to increase the multiplier."
+     },
+     "spawn": {
+      "x": 5,
+      "z": 11
+     },
+     "rack": [
+      {
+       "number": 1,
+       "x": 3.5,
+       "z": -7
+      },
+      {
+       "number": 2,
+       "x": -5,
+       "z": -11.5
+      },
+      {
+       "number": 8,
+       "x": -6.5,
+       "z": 0.6
+      }
+     ],
+     "strokes": 5,
+     "target": 300,
+     "obstacles": [
+      {
+       "type": "box",
+       "x": 2.8,
+       "z": 5.4,
+       "hw": 0.5,
+       "hh": 0.7
+      }
+     ],
+     "shop": [
+      "doubles",
+      "kiss-chase",
+      "opening-break",
+      "extra-life"
+     ]
+    },
+    "robust": {
+     "clears": true,
+     "total": 640,
+     "replayTotal": 640,
+     "replayMatches": true,
+     "line": [
+      {
+       "deg": 285,
+       "power": 1,
+       "width": 3,
+       "pots": [
+        8
+       ],
+       "paid": 255,
+       "events": [
+        "bank",
+        "bank",
+        "pot"
+       ],
+       "took": [],
+       "portals": 0,
+       "scratched": false,
+       "seq": "R R H P8"
+      },
+      {
+       "deg": 13,
+       "power": 1,
+       "width": 4,
+       "pots": [
+        2
+       ],
+       "paid": 25,
+       "events": [
+        "pot"
+       ],
+       "took": [],
+       "portals": 0,
+       "scratched": false,
+       "seq": "H P2 R R"
+      },
+      {
+       "deg": 15,
+       "power": 0.7,
+       "width": 3,
+       "pots": [
+        1
+       ],
+       "paid": 60,
+       "events": [
+        "pot",
+        "bankPot",
+        "order"
+       ],
+       "took": [],
+       "portals": 0,
+       "scratched": false,
+       "seq": "H P1"
+      }
+     ]
+    },
+    "demo": [
+     {
+      "deg": 73,
+      "power": 1
+     }
+    ],
+    "demoReplay": [
+     {
+      "deg": 73,
+      "power": 1,
+      "pots": [
+       8
+      ],
+      "paid": 170,
+      "seq": "R H P8",
+      "scratched": false
+     }
+    ],
+    "widestOpener": {
+     "width": 3,
+     "pots": [
+      8
+     ],
+     "paid": 170,
+     "power": 1
+    },
+    "usesMechanic": true,
+    "keyShot": {
+     "deg": 73,
+     "power": 1,
+     "from": 72,
+     "to": 74,
+     "width": 3,
+     "widthByPower": {
+      "1": 3,
+      "0.5": 3,
+      "0.7": 3,
+      "0.85": 3
+     },
+     "pots": [
+      8
+     ],
+     "paid": 170,
+     "seq": "R H P8",
+     "events": [
+      "bank",
+      "pot"
+     ],
+     "scratchFreeWidth": 3,
+     "scratchesWithin3degEitherSide": "0/9",
+     "minesOnOpeningSweep": 0
+    }
+   },
+   "status": "partial",
+   "problem": "The wall does not force a bank: once the cue ball has moved, the 8 goes in straight, with no rail. This table also has the lowest robust score of the first seven (510), so rails pay less here than on Table 1.",
+   "proposal": "The cue ball starts on the right. The 8 hangs by the left side pocket, and a short wall beside the cue ball hides the straight shot at it, so the way to the 8 is a kick off the right rail. That kick has 3\u00b0 of aim at every power and pays 170. The 1 and 2 move off the side pockets. The robust line clears in 3 of 5 shots for 640, and its biggest shot is a banked 8.",
+   "catch": "The 8 is one rail away: the wall hides the straight shot, and the kick pays several times a straight pot.",
+   "caveats": "The kick is 3\u00b0 wide, the minimum I count as hittable, not more. The wall only blocks the straight shot from the opening position. It looks like a mirror of the Table 10 proposal below (a stub by the cue ball, a ball by the far side pocket), so approve one of the two shapes, not both."
+  },
+  {
+   "n": 4,
+   "id": "two-at-once",
+   "name": "Two in One Shot",
+   "what": "two-in-one: 1 into the left side pocket, cue runs on and pots the 2 in the top-left corner",
+   "proposed": {
+    "spec": {
+     "id": "two-at-once",
+     "name": "Two in One Shot",
+     "intro": {
+      "title": "Table 4 \u00b7 Two in One Shot",
+      "sub": "Two balls in one shot pays more."
+     },
+     "spawn": {
+      "x": 2.5,
+      "z": 11
+     },
+     "rack": [
+      {
+       "number": 1,
+       "x": -5.5,
+       "z": 0
+      },
+      {
+       "number": 2,
+       "x": -7.8,
+       "z": -13.6
+      },
+      {
+       "number": 3,
+       "x": 6.6,
+       "z": -13.4
+      },
+      {
+       "number": 8,
+       "x": 5.8,
+       "z": 9
+      }
+     ],
+     "strokes": 4,
+     "target": 350,
+     "shop": [
+      "prism",
+      "corner-office",
+      "side-hustle",
+      "freeze-charge"
+     ]
+    },
+    "robust": {
+     "clears": true,
+     "total": 1155,
+     "replayTotal": 1155,
+     "replayMatches": true,
+     "line": [
+      {
+       "deg": 312,
+       "power": 0.7,
+       "width": 3,
+       "pots": [
+        1,
+        2
+       ],
+       "paid": 240,
+       "events": [
+        "pot",
+        "order",
+        "pot",
+        "multiPot",
+        "order"
+       ],
+       "took": [],
+       "portals": 0,
+       "scratched": false,
+       "seq": "H P1 H P2"
+      },
+      {
+       "deg": 268,
+       "power": 0.7,
+       "width": 3,
+       "pots": [
+        3
+       ],
+       "paid": 175,
+       "events": [
+        "bank",
+        "pot",
+        "order"
+       ],
+       "took": [],
+       "portals": 0,
+       "scratched": false,
+       "seq": "R H P3 R"
+      },
+      {
+       "deg": 165,
+       "power": 1,
+       "width": 3,
+       "pots": [
+        8
+       ],
+       "paid": 340,
+       "events": [
+        "pot",
+        "order"
+       ],
+       "took": [],
+       "portals": 0,
+       "scratched": false,
+       "seq": "H P8"
+      }
+     ]
+    },
+    "demo": [
+     {
+      "deg": 312,
+      "power": 1
+     }
+    ],
+    "demoReplay": [
+     {
+      "deg": 312,
+      "power": 1,
+      "pots": [
+       1,
+       2
+      ],
+      "paid": 240,
+      "seq": "H P1 H P2",
+      "scratched": false
+     }
+    ],
+    "widestOpener": {
+     "width": 7,
+     "pots": [
+      8
+     ],
+     "paid": 170,
+     "power": 0.7
+    },
+    "usesMechanic": true,
+    "keyShot": {
+     "deg": 312,
+     "power": 1,
+     "from": 311,
+     "to": 313,
+     "width": 3,
+     "widthByPower": {
+      "1": 3,
+      "0.7": 3,
+      "0.85": 3,
+      "0.5": 2
+     },
+     "pots": [
+      1,
+      2
+     ],
+     "paid": 240,
+     "seq": "H P1 H P2",
+     "events": [
+      "pot",
+      "order",
+      "pot",
+      "multiPot",
+      "order"
+     ],
+     "scratchFreeWidth": 3,
+     "scratchesWithin3degEitherSide": "1/9",
+     "minesOnOpeningSweep": 0
+    }
+   },
+   "status": "partial",
+   "problem": "Round 1's pair by one pocket was too hard without scratching. You asked for something more dynamic: one ball goes down, the cue ball ricochets and knocks a second ball in.",
+   "proposal": "A carom. One stroke cuts the 1 into the left side pocket and the cue ball runs on up the rail into the 2, which hangs in the top-left corner and drops. It pays 240, and the robust line opens with it and clears in 3 of 4 shots for 1155. No heading inside its window scratches.",
+   "catch": "Cut the 1 into the side pocket and the cue ball carries on to sink the 2 in the corner: one shot, two balls.",
+   "caveats": "Two shortfalls. The window is 3\u00b0 of aim (2\u00b0 at half power), not the 5\u00b0 I set out to find: about 550 layouts were tried and none was wider. And the pockets are the other way round from your sketch (side pocket first, then the corner); every corner-first version came out at 2\u00b0 or less. One heading in nine scratches if you count 3\u00b0 either side of the window."
+  },
+  {
+   "n": 6,
+   "id": "live-lane",
+   "name": "Mines Void a Shot",
+   "what": "a pot through the x2 ring that misses the mine",
+   "proposed": {
+    "spec": {
+     "id": "live-lane",
+     "name": "Mines Void a Shot",
+     "intro": {
+      "title": "Table 6 \u00b7 Mines Void a Shot",
+      "sub": "Hit a mine and the shot pays 0.",
+      "art": [
+       "mine"
+      ]
+     },
+     "spawn": {
+      "x": 0,
+      "z": 11
+     },
+     "rack": [
+      {
+       "number": 1,
+       "x": 6.5,
+       "z": 0.7
+      },
+      {
+       "number": 2,
+       "x": 6.8,
+       "z": 13.6
+      },
+      {
+       "number": 3,
+       "x": -6.8,
+       "z": -13.8
+      },
+      {
+       "number": 8,
+       "x": 6.8,
+       "z": -13.8
+      }
+     ],
+     "strokes": 5,
+     "target": 450,
+     "objects": [
+      {
+       "kind": "mine",
+       "x": 1.5,
+       "z": 5.2
+      },
+      {
+       "kind": "mine",
+       "x": -3,
+       "z": -6
+      },
+      {
+       "kind": "double",
+       "x": 3.6,
+       "z": 3.2
+      }
+     ]
+    },
+    "robust": {
+     "clears": true,
+     "total": 835,
+     "replayTotal": 835,
+     "replayMatches": true,
+     "line": [
+      {
+       "deg": 139,
+       "power": 0.7,
+       "width": 3,
+       "pots": [
+        2
+       ],
+       "paid": 25,
+       "events": [
+        "pot"
+       ],
+       "took": [],
+       "portals": 0,
+       "scratched": false,
+       "seq": "H P2 R"
+      },
+      {
+       "deg": 334,
+       "power": 1,
+       "width": 4,
+       "pots": [
+        1
+       ],
+       "paid": 30,
+       "events": [
+        "pot",
+        "order"
+       ],
+       "took": [],
+       "portals": 0,
+       "scratched": false,
+       "seq": "H P1 R"
+      },
+      {
+       "deg": 86,
+       "power": 0.7,
+       "width": 3,
+       "pots": [
+        3
+       ],
+       "paid": 140,
+       "events": [
+        "bank",
+        "pot",
+        "order"
+       ],
+       "took": [],
+       "portals": 0,
+       "scratched": false,
+       "seq": "R H P3 R"
+      },
+      {
+       "deg": 44,
+       "power": 0.7,
+       "width": 7,
+       "pots": [
+        8
+       ],
+       "paid": 340,
+       "events": [
+        "pot",
+        "order"
+       ],
+       "took": [],
+       "portals": 0,
+       "scratched": false,
+       "seq": "H P8"
+      }
+     ]
+    },
+    "demo": [
+     {
+      "deg": 171,
+      "power": 1
+     }
+    ],
+    "demoReplay": [
+     {
+      "deg": 171,
+      "power": 1,
+      "pots": [
+       8
+      ],
+      "paid": 340,
+      "seq": "R O:double H P8 R",
+      "scratched": false
+     }
+    ],
+    "widestOpener": {
+     "width": 3,
+     "pots": [
+      2
+     ],
+     "paid": 25,
+     "power": 0.7
+    },
+    "usesMechanic": false,
+    "keyShot": {
+     "deg": 171,
+     "power": 1,
+     "from": 170,
+     "to": 171,
+     "width": 2,
+     "widthByPower": {
+      "1": 2,
+      "0.7": 2,
+      "0.85": 2
+     },
+     "pots": [
+      8
+     ],
+     "paid": 340,
+     "seq": "R O:double H P8 R",
+     "events": [
+      "bank",
+      "zone",
+      "pot"
+     ],
+     "scratchFreeWidth": 2,
+     "scratchesWithin3degEitherSide": "2/8",
+     "minesOnOpeningSweep": 608
+    }
+   },
+   "status": "partial",
+   "problem": "Table 6 has the same rack as Table 5, and the mines never matter: the robust line simply does not cross one.",
+   "proposal": "Its own rack: a column down the right side (2, 1, 8) and the 3 in the far-left corner. The \u00d72 ring sits on the line from the cue ball to the 1, with a mine on that same line just in front of the cue ball, and a second mine guarding the far left. The robust line clears in 4 of 5 shots for 835.",
+   "catch": "The ring is right there on the way to the 1, and so is the mine: go round.",
+   "caveats": "Not there yet. The mine now bites, but the only safe way through the ring from the start is 2\u00b0 wide, so the robust line skips the ring. It needs another search (the ring further from the mine, or the cue ball started to one side). Shown so you can judge the direction; I would not ship this one as it is."
+  },
+  {
+   "n": 7,
+   "id": "the-freeze",
+   "name": "Tap to Freeze",
+   "what": "a pot through the freeze ring",
+   "proposed": {
+    "spec": {
+     "id": "the-freeze",
+     "name": "Tap to Freeze",
+     "intro": {
+      "title": "Table 7 \u00b7 Tap to Freeze",
+      "sub": "Pass through to add more Freezes.",
+      "art": [
+       "freeze"
+      ]
+     },
+     "spawn": {
+      "x": 0,
+      "z": 11
+     },
+     "rack": [
+      {
+       "number": 1,
+       "x": -6.7,
+       "z": 13.6
+      },
+      {
+       "number": 2,
+       "x": -4,
+       "z": 1
+      },
+      {
+       "number": 3,
+       "x": 4,
+       "z": -7
+      },
+      {
+       "number": 8,
+       "x": 6.8,
+       "z": -13.8
+      }
+     ],
+     "strokes": 5,
+     "target": 450,
+     "objects": [
+      {
+       "kind": "freeze",
+       "x": -3,
+       "z": 9.2
+      },
+      {
+       "kind": "mine",
+       "x": 0,
+       "z": -3
+      }
+     ]
+    },
+    "robust": {
+     "clears": true,
+     "total": 730,
+     "replayTotal": 730,
+     "replayMatches": true,
+     "line": [
+      {
+       "deg": 221,
+       "power": 0.7,
+       "width": 3,
+       "pots": [
+        1
+       ],
+       "paid": 30,
+       "events": [
+        "pot",
+        "order"
+       ],
+       "took": [
+        "freeze"
+       ],
+       "portals": 0,
+       "scratched": false,
+       "seq": "O:freeze H P1 R"
+      },
+      {
+       "deg": 319,
+       "power": 1,
+       "width": 3,
+       "pots": [
+        8
+       ],
+       "paid": 170,
+       "events": [
+        "bank",
+        "pot"
+       ],
+       "took": [],
+       "portals": 0,
+       "scratched": false,
+       "seq": "R H P8"
+      },
+      {
+       "deg": 39,
+       "power": 0.7,
+       "width": 3,
+       "pots": [
+        3
+       ],
+       "paid": 105,
+       "events": [
+        "bank",
+        "bank",
+        "pot"
+       ],
+       "took": [],
+       "portals": 0,
+       "scratched": false,
+       "seq": "R R H P3"
+      },
+      {
+       "deg": 76,
+       "power": 0.7,
+       "width": 3,
+       "pots": [
+        2
+       ],
+       "paid": 75,
+       "events": [
+        "bank",
+        "pot",
+        "order"
+       ],
+       "took": [],
+       "portals": 0,
+       "scratched": false,
+       "seq": "R H P2"
+      }
+     ]
+    },
+    "demo": [
+     {
+      "deg": 221,
+      "power": 1
+     }
+    ],
+    "demoReplay": [
+     {
+      "deg": 221,
+      "power": 1,
+      "pots": [
+       1
+      ],
+      "paid": 30,
+      "seq": "O:freeze H P1 R",
+      "scratched": false
+     }
+    ],
+    "widestOpener": {
+     "width": 4,
+     "pots": [
+      2
+     ],
+     "paid": 25,
+     "power": 0.7
+    },
+    "usesMechanic": true,
+    "keyShot": {
+     "deg": 221,
+     "power": 1,
+     "from": 220,
+     "to": 222,
+     "width": 3,
+     "widthByPower": {
+      "1": 3,
+      "0.5": 3,
+      "0.7": 3,
+      "0.85": 3
+     },
+     "pots": [
+      1
+     ],
+     "paid": 30,
+     "seq": "O:freeze H P1 R",
+     "events": [
+      "pot",
+      "order"
+     ],
+     "scratchFreeWidth": 3,
+     "scratchesWithin3degEitherSide": "2/9",
+     "minesOnOpeningSweep": 206
+    }
+   },
+   "status": "validated",
+   "problem": "Table 7's rack is Table 5 mirrored, and the freeze ring is easy to miss on the obvious line.",
+   "proposal": "Its own rack: a diagonal from the near-left corner to the far-right corner. The freeze ring sits on the way to the 1, behind the cue ball, and the mine sits mid-table on the diagonal. Shot one pots the 1 through the ring (3\u00b0 of aim at every power); the robust line clears in 4 of 5 shots for 730.",
+   "catch": "The ring is on the way to the 1; the freezes it gives are for the long diagonal after it.",
+   "caveats": "A tight table: every shot on the robust line is 3\u00b0 wide, and the line scores 730 against 1330 today, so its target would drop."
+  },
+  {
+   "n": 8,
+   "id": "through-the-ring",
+   "name": "Rings Teleport",
+   "what": "cue through the ring, out beyond the wall, pots a far ball",
+   "proposed": {
+    "spec": {
+     "id": "through-the-ring",
+     "name": "Rings Teleport",
+     "intro": {
+      "title": "Table 8 \u00b7 Rings Teleport",
+      "sub": "In one ring, out the other.",
+      "art": [
+       "portal"
+      ]
+     },
+     "spawn": {
+      "x": -3,
+      "z": 11
+     },
+     "rack": [
+      {
+       "number": 1,
+       "x": 6.5,
+       "z": 0.8
+      },
+      {
+       "number": 2,
+       "x": -6.5,
+       "z": 0.8
+      },
+      {
+       "number": 3,
+       "x": -6.8,
+       "z": -13.8
+      },
+      {
+       "number": 4,
+       "x": 6.8,
+       "z": -13.9
+      },
+      {
+       "number": 8,
+       "x": 1,
+       "z": -8
+      }
+     ],
+     "strokes": 6,
+     "target": 500,
+     "obstacles": [
+      {
+       "type": "box",
+       "x": 0,
+       "z": -4.5,
+       "hw": 9,
+       "hh": 0.6
+      }
+     ],
+     "portals": [
+      {
+       "a": {
+        "x": -0.5,
+        "z": 3.4
+       },
+       "b": {
+        "x": 5.3,
+        "z": -12.3
+       }
+      }
+     ]
+    },
+    "robust": {
+     "clears": true,
+     "total": 770,
+     "replayTotal": 770,
+     "replayMatches": true,
+     "line": [
+      {
+       "deg": 285,
+       "power": 1,
+       "width": 3,
+       "pots": [
+        4
+       ],
+       "paid": 90,
+       "events": [
+        "bank",
+        "pot"
+       ],
+       "took": [],
+       "portals": 2,
+       "scratched": false,
+       "seq": "R T H P4 R T R"
+      },
+      {
+       "deg": 191,
+       "power": 0.7,
+       "width": 4,
+       "pots": [
+        2
+       ],
+       "paid": 50,
+       "events": [
+        "bank",
+        "pot"
+       ],
+       "took": [],
+       "portals": 1,
+       "scratched": false,
+       "seq": "R H P2 R T"
+      },
+      {
+       "deg": 290,
+       "power": 0.7,
+       "width": 3,
+       "pots": [
+        3
+       ],
+       "paid": 70,
+       "events": [
+        "bank",
+        "pot"
+       ],
+       "took": [],
+       "portals": 0,
+       "scratched": false,
+       "seq": "R H P3 R R"
+      },
+      {
+       "deg": 152,
+       "power": 0.7,
+       "width": 4,
+       "pots": [
+        8
+       ],
+       "paid": 85,
+       "events": [
+        "pot"
+       ],
+       "took": [],
+       "portals": 0,
+       "scratched": false,
+       "seq": "H P8"
+      },
+      {
+       "deg": 251,
+       "power": 1,
+       "width": 4,
+       "pots": [
+        1
+       ],
+       "paid": 75,
+       "events": [
+        "bank",
+        "bank",
+        "bank",
+        "pot",
+        "order"
+       ],
+       "took": [],
+       "portals": 2,
+       "scratched": false,
+       "seq": "R R T H R P1 T"
+      }
+     ]
+    },
+    "demo": [
+     {
+      "deg": 37,
+      "power": 1
+     }
+    ],
+    "demoReplay": [
+     {
+      "deg": 37,
+      "power": 1,
+      "pots": [
+       4
+      ],
+      "paid": 45,
+      "seq": "T H P4 R T R",
+      "scratched": false
+     }
+    ],
+    "widestOpener": {
+     "width": 7,
+     "pots": [
+      2
+     ],
+     "paid": 25,
+     "power": 0.5
+    },
+    "usesMechanic": 3,
+    "keyShot": {
+     "deg": 37,
+     "power": 1,
+     "from": 34,
+     "to": 39,
+     "width": 6,
+     "widthByPower": {
+      "1": 6,
+      "0.7": 6,
+      "0.85": 6,
+      "0.5": 5
+     },
+     "pots": [
+      4
+     ],
+     "paid": 45,
+     "seq": "T H P4 R T R",
+     "events": [
+      "pot"
+     ],
+     "scratchFreeWidth": 6,
+     "scratchesWithin3degEitherSide": "5/12",
+     "minesOnOpeningSweep": 0
+    }
+   },
+   "status": "partial",
+   "problem": "The portal can be ignored: the two side walls leave the middle open, and the robust line uses the ring once, for its last 90 points.",
+   "proposal": "One wall right across the table. Below it: the cue ball, one ring, and the 1 and 2. Above it: the 3, 4 and 8, and the other ring aimed at the 4. The key shot sends the cue ball through the ring to pot the 4 on the far side, with 6\u00b0 of aim. No far ball can be reached without going through the ring at least once. The robust line clears in 5 of 6 shots for 770.",
+   "catch": "The wall shuts the far end; the ring beside you is the only door.",
+   "caveats": "Only 2 of the line's 5 pots go through the ring: once the cue ball is past the wall it pots the 3 and 8 directly. The key shot is wide, but 5 headings in 12 around it scratch (the corner pocket is right behind the 4). The 1 and 2 still sit by the side pockets, as on Tables 5 to 7."
+  },
+  {
+   "n": 10,
+   "id": "free-shot",
+   "name": "Free Shot Ring",
+   "what": "cue off the left rail, through the +1 ring, into a ball that drops",
+   "proposed": {
+    "spec": {
+     "id": "free-shot",
+     "name": "Free Shot Ring",
+     "intro": {
+      "title": "Table 10 \u00b7 Free Shot Ring",
+      "sub": "Pass through 1+ for a free shot.",
+      "art": [
+       "shot"
+      ]
+     },
+     "spawn": {
+      "x": -5,
+      "z": 11
+     },
+     "rack": [
+      {
+       "number": 1,
+       "x": 6.5,
+       "z": 0.6
+      },
+      {
+       "number": 2,
+       "x": -6.6,
+       "z": -13
+      },
+      {
+       "number": 3,
+       "x": 6.6,
+       "z": -13.2
+      },
+      {
+       "number": 4,
+       "x": -4,
+       "z": -6
+      },
+      {
+       "number": 8,
+       "x": 0,
+       "z": -11
+      }
+     ],
+     "strokes": 5,
+     "target": 500,
+     "objects": [
+      {
+       "kind": "shot",
+       "x": 0,
+       "z": 2.6
+      }
+     ],
+     "obstacles": [
+      {
+       "type": "box",
+       "x": -2.8,
+       "z": 5.4,
+       "hw": 0.5,
+       "hh": 0.7
+      }
+     ]
+    },
+    "robust": {
+     "clears": true,
+     "total": 1465,
+     "replayTotal": 1465,
+     "replayMatches": true,
+     "line": [
+      {
+       "deg": 75,
+       "power": 1,
+       "width": 3,
+       "pots": [
+        1
+       ],
+       "paid": 60,
+       "events": [
+        "bank",
+        "bank",
+        "pot",
+        "order"
+       ],
+       "took": [
+        "shot"
+       ],
+       "portals": 0,
+       "scratched": false,
+       "seq": "R R O:shot H P1 R"
+      },
+      {
+       "deg": 321,
+       "power": 1,
+       "width": 3,
+       "pots": [
+        2
+       ],
+       "paid": 75,
+       "events": [
+        "pot",
+        "order"
+       ],
+       "took": [],
+       "portals": 0,
+       "scratched": false,
+       "seq": "H P2 R"
+      },
+      {
+       "deg": 108,
+       "power": 0.7,
+       "width": 4,
+       "pots": [
+        3
+       ],
+       "paid": 140,
+       "events": [
+        "pot",
+        "order"
+       ],
+       "took": [],
+       "portals": 0,
+       "scratched": false,
+       "seq": "H P3 R R"
+      },
+      {
+       "deg": 46,
+       "power": 0.7,
+       "width": 14,
+       "pots": [],
+       "paid": 0,
+       "events": [],
+       "took": [],
+       "portals": 0,
+       "scratched": false,
+       "seq": "R R"
+      },
+      {
+       "deg": 103,
+       "power": 1,
+       "width": 3,
+       "pots": [
+        4
+       ],
+       "paid": 180,
+       "events": [
+        "pot",
+        "order"
+       ],
+       "took": [],
+       "portals": 0,
+       "scratched": false,
+       "seq": "H P4 R"
+      },
+      {
+       "deg": 267,
+       "power": 1,
+       "width": 4,
+       "pots": [
+        8
+       ],
+       "paid": 510,
+       "events": [
+        "pot",
+        "bankPot",
+        "order"
+       ],
+       "took": [],
+       "portals": 0,
+       "scratched": false,
+       "seq": "H P8"
+      }
+     ]
+    },
+    "demo": [
+     {
+      "deg": 287,
+      "power": 1
+     }
+    ],
+    "demoReplay": [
+     {
+      "deg": 287,
+      "power": 1,
+      "pots": [
+       1
+      ],
+      "paid": 45,
+      "seq": "R O:shot H P1 R",
+      "scratched": false
+     }
+    ],
+    "widestOpener": {
+     "width": 3,
+     "pots": [
+      1
+     ],
+     "paid": 60,
+     "power": 1
+    },
+    "usesMechanic": true,
+    "keyShot": {
+     "deg": 287,
+     "power": 1,
+     "from": 286,
+     "to": 288,
+     "width": 3,
+     "widthByPower": {
+      "1": 3,
+      "0.5": 3,
+      "0.7": 3,
+      "0.85": 3
+     },
+     "pots": [
+      1
+     ],
+     "paid": 45,
+     "seq": "R O:shot H P1 R",
+     "events": [
+      "bank",
+      "pot",
+      "order"
+     ],
+     "scratchFreeWidth": 3,
+     "scratchesWithin3degEitherSide": "1/9",
+     "minesOnOpeningSweep": 0
+    }
+   },
+   "status": "partial",
+   "problem": "Round 1's clip never went through the free-shot ring. You asked that players have to bank through the ring to pot balls, and that it be possible.",
+   "proposal": "The cue ball starts on the left. The 1 hangs by the right side pocket, and a short wall beside the cue ball blocks the straight shot at it. The free-shot ring sits mid-table on the bank line: off the left rail, through the ring, into the 1, which drops. That shot has 3\u00b0 of aim at every power, and the clip shows it. The robust line also opens with a banked pot through the ring and clears for 1465.",
+   "catch": "The 1 is hidden behind the wall: go off the rail, and the rail line runs straight through the free shot.",
+   "caveats": "The banked ring shot is 3\u00b0 wide, not the 4\u00b0 I set out to find; five layouts of this shape were measured and none was wider. The pot itself pays little (45); what it buys is the extra shot. It mirrors the Table 3 proposal above."
+  }
+ ],
+ "notes": "Measured in the built game (worktree polish-plan) via loadSpec + the harness; opening sweeps at 1 deg x powers 0.5/0.7/0.85/1; robust lines from the wider planner at 1 deg, powers 0.7/1, minWidth 3, beam 4 (a thin beam: totals are floors, not ceilings). Every robust line and demo was replayed once and matched (replayMatches / demoReplay). keyShot.seq is the cue ball order: R rail, O:kind pick-up, H ball hit, Pn pot, T portal. Targets are unchanged from tables.json. General finding: on this table a pot from more than ~12 units is 2-3 deg wide and about a third of all headings scratch, so 5 deg carom or kick windows were not reachable in the time; widths of 3 deg are typical for anything that is not a short straight pot at a hanger. Time ran over the 50 minute budget (about 65).",
+ "note": "Round 2 layouts. In this physics a pot from more than about 12 units away has only 2 to 3 degrees of aim, and about a third of all headings scratch, so a 5 degree carom or kick was not found."
+}

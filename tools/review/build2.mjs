@@ -25,10 +25,10 @@ export const levelItems2 = L2.tables.filter((t) => t.proposed && t.status !== 'f
     where: `src/data/tables.json "${t.id}"`,
     problem: t.problem, proposal: t.proposal,
     fits: t.catch ? `The catch, in one sentence: ${t.catch}` : '',
-    risk: (t.status === 'validated' ? 'Measured and replayed. ' : 'Only partly validated. ') + (t.caveats || '') + ' Its target is re-set from the measured line when it ships.',
+    risk: (t.status === 'validated' ? 'Measured and replayed. ' : 'Falls short of the brief in places. ') + (t.caveats || '') + ' Its target is re-set from the measured line if it ships.',
     level: {
       current: cur,
-      proposed: { spec: p.spec, robust: p.robust, best: null, target: p.spec.target, targetOverRobust: null, usesMechanic: p.usesMechanic, widestOpener: p.widestOpener, keyShot: key }
+      proposed: { spec: p.spec, robust: p.robust, best: null, target: p.spec.target, targetOverRobust: null, usesMechanic: t.n === 6 ? false : !!p.usesMechanic, widestOpener: p.widestOpener, keyShot: key }
     }
   };
 });

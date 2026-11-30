@@ -143,5 +143,31 @@ for (const g of GROUPS) {
 }
 md.push(`## ${n++}. Performance on a phone-sized screen`, '', ...PERF, '');
 md.push(`## ${n++}. Decisions`, '', ...DECISIONS, '');
+{
+  const { GROUPS2, ITEMS2 } = await import('./items2.mjs');
+  const f2 = join(HERE, 'levels2.json');
+  const L2 = existsSync(f2) ? JSON.parse(readFileSync(f2, 'utf8')) : { tables: [] };
+  md.push(`## ${n++}. Round 2 (out for review)`, '', 'What came back from the round 1 decisions for another go. Review page: https://claude.ai/artifact/KgkbF4opgtwMR43egpJgYu (private to the owner).', '');
+  if (L2.note) md.push(`**A finding from the layout search.** ${L2.note}`, '');
+  if (L2.tables.length) {
+    md.push('### Levels', '', '| Table | Status | Key shot | Robust line | Where it falls short |', '| --- | --- | --- | --- | --- |');
+    for (const t of L2.tables) {
+      const k = t.proposed?.keyShot;
+      md.push(`| ${t.n} · ${t.name} | ${t.status} | ${k ? `${k.deg}° @ ${k.power}, ${k.width}° wide, pays ${k.paid}` : 'n/a'} | ${t.proposed?.robust ? `${t.proposed.robust.clears ? 'clears' : 'short'} ${t.proposed.robust.total}` : 'n/a'} | ${t.caveats || ''} |`);
+    }
+    md.push('');
+    for (const t of L2.tables) md.push(`- **Table ${t.n}.** ${t.proposal} Layout: ${t.proposed.spec.rack.map((b) => `${b.number} (${b.x}, ${b.z})`).join(' · ')}; cue ball x ${t.proposed.spec.spawn?.x ?? 0}.`);
+    md.push('');
+  }
+  for (const g of GROUPS2) {
+    const list = ITEMS2.filter((it) => it.group === g.id);
+    if (!list.length) continue;
+    md.push(`### ${g.title}`, '', g.lede, '');
+    for (const it of list) {
+      md.push(`- **${it.id} · ${it.title}.** ${it.proposal}${it.sounds ? ` Versions to choose from: ${it.sounds.filter((s) => s.v.length > 1).map((s) => `${s.label} (${s.v.map((v) => `${v.k} ${v.name}`).join(', ')})`).join('; ') || 'one of each'}.` : ''} Risk: ${it.risk}`);
+    }
+    md.push('');
+  }
+}
 writeFileSync(join(HERE, '../../docs/POLISH_PLAN.md'), md.join('\n'));
 console.log(`docs/POLISH_PLAN.md: ${items.length} items`);
