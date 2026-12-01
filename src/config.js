@@ -1302,7 +1302,7 @@ export const LAYER = { world: 0, overlay: 1, crisp: 2 };
  * preview, no scoring reads it.
  */
 export const BALL_LOOK = {
-  look: 'crisp-lit',
+  look: 'crisp-glow', // picked 2026-12-01 (Ball Glow page: C2, medium glow)
   options: ['current', 'crisp', 'crisp-lit', 'crisp-glow', 'crisp-glow-strong'],
   storageKey: 'lightline-ball-look',
   /** The rim: a band inside the edge, from this fraction of the radius out. */
